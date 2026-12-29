@@ -116,7 +116,7 @@ The market and financials schemas in `src/config.ts` are written for this questi
 | `TabstackError: The TABSTACK_API_KEY environment variable is missing or empty` | The key is not set in this shell | `export TABSTACK_API_KEY=your-key`, then run again |
 | `research fast: FAILED AuthenticationError 401 401 Unauthorized - Invalid token`, then `No research mode completed; see runs/<stamp>` | The key is wrong or revoked | Copy the key again from the console |
 | `release link rejected: <url> (link returned by extract.json is not on the page)` | `/extract/json` returned a link that is not on the page | Expected; the script falls back to links that appear in the page markdown |
-| `research fast: retrying (1/1)` | The report came back with no cited pages, or the call failed | Expected once; the run fails if the retry also fails |
+| `research fast: retrying (1/1)` | The report came back with no cited pages, or the call failed with an error other than 400 or 403 | Expected once; that mode fails if the retry also fails, and the run exits 1 only when no mode completes |
 | `FAIL` in the checks line, exit code 2 | A figure or source the checks expect is missing | Read the brief's page list to see which page returned nothing |
 
 ## Docs
