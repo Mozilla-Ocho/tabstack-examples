@@ -86,6 +86,25 @@ The fare lookup in one `/extract/json` call, in the same run (24.5 s), about nin
 }
 ```
 
+## Python
+
+`python/` holds the two files from the docs page in Python. The code is explained on [Complete a browser task, or read the results page](https://docs.tabstack.ai/use-cases/browser-tasks).
+
+- `fares.py`: one `extract.json` call at `effort: "max"` on a Google Flights results URL, returning the three cheapest fares. It exits 1 when no fares come back.
+- `task.py`: an interactive `/automate` task that answers form requests from a fixed list and cancels when a required value is missing.
+
+It needs Python 3.9 or later and the Tabstack Python SDK:
+
+```bash
+cd tabstack-examples/browser-task-no-login
+pip install tabstack
+export TABSTACK_API_KEY=your-key
+python python/fares.py
+python python/task.py
+```
+
+In live runs `fares.py` cost 50 credits and `task.py` 200 to 300 (100 per action).
+
 ## Cost per run
 
 | Call | Rate | In live runs of `npm start` |
