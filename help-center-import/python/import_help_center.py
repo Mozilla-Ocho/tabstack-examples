@@ -38,7 +38,10 @@ def links(markdown, base):
     """Links in markdown read with content "full", limited to this help center, as https without anchors."""
     found = []
     for href in re.findall(r"\]\((https?://[^)\s]+)", markdown):
-        url = urlsplit(href)
+        try:
+            url = urlsplit(href)
+        except ValueError:
+            continue  # a malformed link is skipped
         if url.netloc != base.netloc or not url.path.startswith(base.path):
             continue
         clean = f"https://{url.netloc}{url.path}"
