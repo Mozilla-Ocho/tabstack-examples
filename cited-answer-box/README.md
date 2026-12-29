@@ -91,6 +91,21 @@ Completed 5/5. Median first event 0.2 s, median answer 7.5 s (min 6.5, max 10.5)
 
 Answers follow the language of the question when asked, as the Korean question shows.
 
+## Python
+
+`python/server.py` is the server from the docs page in Python, built on the standard library's HTTP server. It serves the same `public/index.html`, so `npm install` is not needed for it. The code is explained on [Add cited answers above your search results](https://docs.tabstack.ai/use-cases/answer-box).
+
+It needs Python 3.9 or later and the Tabstack Python SDK:
+
+```bash
+cd tabstack-examples/cited-answer-box
+pip install tabstack
+export TABSTACK_API_KEY=your-key
+python python/server.py   # then open http://localhost:3006
+```
+
+One question cost 250 credits in a live run. The benchmark is TypeScript only.
+
 ## Cost per run
 
 | Call | Per question | Credits |
