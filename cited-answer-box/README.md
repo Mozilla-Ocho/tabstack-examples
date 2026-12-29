@@ -93,7 +93,7 @@ Answers follow the language of the question when asked, as the Korean question s
 
 ## Python
 
-`python/server.py` is the server from the docs page in Python, built on the standard library's HTTP server. It serves the same `public/index.html`, so `npm install` is not needed for it. The code is explained on [Add cited answers above your search results](https://docs.tabstack.ai/use-cases/answer-box).
+`python/server.py` is the server from the docs page in Python, built on the standard library's HTTP server. It serves the docs page's own `python/public/index.html`, a simpler page than the example's `public/index.html`, and needs no `npm install`. The code is explained on [Add cited answers above your search results](https://docs.tabstack.ai/use-cases/answer-box).
 
 It needs Python 3.9 or later and the Tabstack Python SDK:
 

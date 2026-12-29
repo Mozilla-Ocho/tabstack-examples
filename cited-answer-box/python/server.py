@@ -14,11 +14,12 @@ if not os.environ.get("TABSTACK_API_KEY"):
 
 PORT = int(os.environ.get("PORT", "3006"))
 SILENCE_SECONDS = 90  # fail a stream that sends no event for this long
-PAGE = Path(__file__).parent.parent / "public" / "index.html"
+PAGE = Path(__file__).parent / "public" / "index.html"
 
 # On a stream, the read timeout is the longest gap allowed between chunks,
 # so it fails a silent stream without capping a long one.
-client = Tabstack(timeout=httpx.Timeout(SILENCE_SECONDS, connect=10))  # the key stays on the server
+# max_retries=0: a timed-out research call fails instead of being sent again (and billed again).
+client = Tabstack(timeout=httpx.Timeout(SILENCE_SECONDS, connect=10), max_retries=0)  # the key stays on the server
 
 
 def ask(query, send):

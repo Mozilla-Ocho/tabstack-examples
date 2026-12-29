@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Answer box</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; }
+  #status { color: #666; }
+  a.cite { font-size: .75em; vertical-align: super; text-decoration: none; }
+  .unresolved { color: #b02a37; font-size: .75em; vertical-align: super; }
+</style>
+<form id="ask"><input name="q" size="60" placeholder="Ask a question"> <button>Ask</button></form>
+<p id="status"></p>
+<div id="answer"></div>
+<ol id="sources"></ol>
+<script>
+const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+// Link only http and https URLs, so a javascript: or data: URL in the sources can never run.
+const safe = (u) => { try { return ['http:', 'https:'].includes(new URL(u).protocol) } catch { return false } }
+
+// Escape the report, then turn [n] into a link to cited[n - 1]. A number outside the list, an id-shaped marker
+// such as [_D5e0vn] or [FwQcm], and [not found] are shown as unresolved; other bracketed text is left as is.
+const UNRESOLVED = /^(?:\d+|[Nn]ot found|(?=\w{5,8}$)(?=.*[a-z])(?=.*(?:\d|_|\B[A-Z]))\w+)$/
+function render(report, cited) {
+  return report.split(/\n+/).filter((line) => line.trim()).map((line) => '<p>' + esc(line)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[([^\[\]]+)\](?!\()/g, (whole, key) => {
+      const page = /^\d+$/.test(key) ? cited[Number(key) - 1] : null
+      if (page && safe(page.url)) return `<a class="cite" href="${esc(page.url)}" title="${esc(page.title)}" target="_blank" rel="noopener">${key}</a>`
+      if (page) return `<sup title="${esc(page.title)}">[${key}]</sup>` // cited, but its URL is not http or https
+      return UNRESOLVED.test(key) ? `<span class="unresolved" title="no cited page">[${key}]</span>` : whole
+    }) + '</p>').join('')
+}
+
+document.getElementById('ask').addEventListener('submit', (e) => {
+  e.preventDefault()
+  const q = new FormData(e.target).get('q')
+  const status = document.getElementById('status')
+  const answer = document.getElementById('answer')
+  const sources = document.getElementById('sources')
+  const t0 = performance.now()
+  answer.innerHTML = ''
+  sources.innerHTML = ''
+  status.textContent = 'Sending'
+  const events = new EventSource('/api/ask?q=' + encodeURIComponent(q))
+  events.addEventListener('progress', (m) => {
+    status.textContent = `${JSON.parse(m.data).message} (${((performance.now() - t0) / 1000).toFixed(1)} s)`
+  })
+  events.addEventListener('answer', (m) => {
+    const a = JSON.parse(m.data)
+    status.textContent = ''
+    answer.innerHTML = render(a.report, a.cited)
+    sources.innerHTML = a.cited.map((p) => safe(p.url)
+      ? `<li><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></li>`
+      : `<li>${esc(p.title)} (${esc(p.url)})</li>`).join('')
+    events.close()
+  })
+  events.addEventListener('failed', (m) => {
+    status.textContent = 'No answer: ' + JSON.parse(m.data).message
+    events.close()
+  })
+  // EventSource reconnects on its own, and a reconnect would start a second, billed call.
+  events.onerror = () => {
+    if (events.readyState !== EventSource.CLOSED) status.textContent = 'Connection lost'
+    events.close()
+  }
+})
+</script>
+</html>
