@@ -1,0 +1,18 @@
+{
+  "name": "tabstack-example-cited-answer-box",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A web page with a cited answer box: a Node server relays the Tabstack /research stream and the page turns [n] markers into links.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "bench": "node src/bench.mjs"
+  },
+  "dependencies": {
+    "@tabstack/sdk": "^2.9.0"
+  }
+}
