@@ -1,0 +1,23 @@
+{
+  "name": "tabstack-example-due-diligence-brief",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cited adverse media screen with /research, plus PDF filing and tariff reads with /extract/json, each checked against its own download.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "tsx src/run.ts",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@tabstack/sdk": "^2.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2"
+  }
+}
