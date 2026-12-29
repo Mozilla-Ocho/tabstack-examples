@@ -58,7 +58,7 @@ FINANCIALS_SCHEMA = {
 credits = {"research": 0, "extract_json": 0, "extract_markdown": 0}
 
 
-# A slow page can hold a run for minutes: cap each call at 90 s and count credits for calls that return.
+# A slow page can hold a run for minutes: cap each extract.json call at 90 s and count credits for calls that return.
 async def extract_json(url, json_schema):
     data = await client.with_options(timeout=90, max_retries=0).extract.json(url=url, json_schema=json_schema, nocache=True)
     credits["extract_json"] += 50
