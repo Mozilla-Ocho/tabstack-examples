@@ -2,7 +2,7 @@
 
 Ten runnable examples for [Tabstack](https://tabstack.ai), the managed web API that returns a cited answer, clean text, matching JSON, or a completed browser task from the live web. Each folder builds one job end to end, with its own README, code, and output from a live run.
 
-[Docs](https://docs.tabstack.ai) · [Use cases](https://docs.tabstack.ai/use-cases/company-research) · [Pricing](https://docs.tabstack.ai/pricing) · [Report a problem](https://github.com/Mozilla-Ocho/tabstack-feedback/issues) · [MIT license](LICENSE)
+[Docs](https://docs.tabstack.ai) · [Pricing](https://docs.tabstack.ai/pricing) · [Report a problem](https://github.com/Mozilla-Ocho/tabstack-feedback/issues) · [MIT license](LICENSE)
 
 Never trained on. Private by default. Built by Mozilla.
 
