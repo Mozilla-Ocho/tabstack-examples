@@ -67,17 +67,24 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         try:
-            if not hmac.compare_digest(self.headers.get("Authorization", ""), f"Bearer {ADAPTER_KEY}"):
+            expected = f"Bearer {ADAPTER_KEY}".encode()
+            if not hmac.compare_digest(self.headers.get("Authorization", "").encode(), expected):
                 return self.send(401, {"error": "unauthorized"})
             try:
-                body = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
+                length = int(self.headers.get("Content-Length") or 0)
+                if length < 0:
+                    raise ValueError("negative Content-Length")
+                body = json.loads(self.rfile.read(length) or b"{}")
             except ValueError:
                 return self.send(400, {"error": "request body is not JSON"})
             if not isinstance(body, dict):
                 return self.send(400, {"error": "request body is not a JSON object"})
             if self.path == "/search":
-                count = str(body.get("count", ""))
-                n = int(count) if count.isdigit() and int(count) > 0 else 5
+                try:
+                    n = int(float(body.get("count")))
+                except (TypeError, ValueError):
+                    n = 0
+                n = n if n > 0 else 5
                 return self.send(200, search(str(body.get("query") or ""), n))
             if self.path == "/load":
                 urls = body.get("urls")
