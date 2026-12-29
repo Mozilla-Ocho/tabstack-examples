@@ -125,5 +125,5 @@ try:
     sys.exit(2 if bad_ids or unsupported else 0)
 except APIStatusError as err:
     sys.exit(f"{err.status_code} {err.message}")
-except RuntimeError as err:
+except Exception as err:
     sys.exit(str(err))

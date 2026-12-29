@@ -91,7 +91,7 @@ A key point from a brief, with its quote checked against the page ([sample-outpu
 
 ## Python
 
-`python/outline.py` is the research-to-outline script from the docs page in Python: it researches a topic, turns the report into outline JSON with `generate.json`, and checks every number in the outline against the page it cites. The code is explained on [Write a brief grounded in live sources](https://docs.tabstack.ai/use-cases/grounded-content).
+`python/outline.py` is the research-to-outline script from the docs page in Python: it researches a topic, turns the report into outline JSON with `generate.json`, and checks every number in the outline, except single digits and years, against the page it cites. The code is explained on [Write a brief grounded in live sources](https://docs.tabstack.ai/use-cases/grounded-content).
 
 It needs Python 3.9 or later and the Tabstack Python SDK:
 
