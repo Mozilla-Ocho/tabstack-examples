@@ -122,7 +122,7 @@ The 12 built-in checks assume the default entity and documents; edit them in `sr
 
 | Message | Cause | Fix |
 |---|---|---|
-| `TABSTACK_API_KEY is not set. Export it, then run again.` | The key is not set in this shell | `export TABSTACK_API_KEY=your-key`, then run again |
+| `Set TABSTACK_API_KEY first.` | The key is not set in this shell | `export TABSTACK_API_KEY=your-key`, then run again |
 | `Error: 401 Unauthorized - Invalid token` | The key is wrong or revoked | Copy the key again from the console |
 | `Checks failed: ...` and exit code 2 | A check that assumes the default entity or documents failed | Expected after you change `ENTITY` or the URLs; update the checks |
 | Markers listed under the source table | The report has a citation marker that matches no cited page | Treat the statements those markers support as unsourced |

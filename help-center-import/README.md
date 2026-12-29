@@ -124,7 +124,7 @@ A non-Zendesk help center needs new link rules in the discovery functions of `sr
 
 | Message | Cause | Fix |
 |---|---|---|
-| `TabstackError: The TABSTACK_API_KEY environment variable is missing or empty` | The key is not set in this shell | `export TABSTACK_API_KEY=your-key`, then run again |
+| `Set TABSTACK_API_KEY first.` | The key is not set in this shell | `export TABSTACK_API_KEY=your-key`, then run again |
 | `FAIL discover:index https://support.signal.org/hc/en-us: AuthenticationError 401 401 Unauthorized - Invalid token`, then `Error: index page could not be read` | The key is wrong or revoked | Copy the key again from the console |
 | `Error: index page could not be read` with no 401 before it | The index URL did not return a page | Check `HELP_CENTER_INDEX` in a browser |
 | `index: 0 categories` and `sections: 0 distinct articles discovered` | The index page is not on Zendesk's URL layout, so no link rule matches | Write link rules for your platform in `src/import.ts` |

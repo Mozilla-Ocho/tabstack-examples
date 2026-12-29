@@ -4,6 +4,11 @@ import Tabstack from '@tabstack/sdk';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+if (!process.env.TABSTACK_API_KEY) {
+  console.error('Set TABSTACK_API_KEY first.');
+  process.exit(1);
+}
+
 const client = new Tabstack();
 const ISO = new Date(Date.now() + 28 * 24 * 3600 * 1000).toISOString().slice(0, 10);
 

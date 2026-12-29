@@ -9,7 +9,7 @@ import httpx
 from tabstack import AsyncTabstack
 
 if not os.environ.get("TABSTACK_API_KEY"):
-    sys.exit("Set TABSTACK_API_KEY first")
+    sys.exit("Set TABSTACK_API_KEY first.")
 
 client = AsyncTabstack()
 ENTITY = "Wells Fargo & Company (NYSE: WFC), the US bank holding company, and its subsidiary Wells Fargo Bank, N.A."

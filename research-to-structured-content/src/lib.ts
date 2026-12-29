@@ -2,6 +2,11 @@
 import Tabstack from '@tabstack/sdk';
 import { writeFileSync, mkdirSync } from 'node:fs';
 
+if (!process.env.TABSTACK_API_KEY) {
+  console.error('Set TABSTACK_API_KEY first.');
+  process.exit(1);
+}
+
 export const client = new Tabstack(); // reads TABSTACK_API_KEY from the environment
 
 export type CallRecord = {

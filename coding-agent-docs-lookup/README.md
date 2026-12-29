@@ -136,9 +136,8 @@ Code: [src/tools.ts](src/tools.ts) (definitions and both calls), [src/agent.ts](
 
 | Message | Cause | Fix |
 |---|---|---|
-| `TabstackError: The TABSTACK_API_KEY environment variable is missing or empty` | The key is not set in this shell | `export TABSTACK_API_KEY=your-key`, then run again |
+| `Set TABSTACK_API_KEY first.` | The key is not set in this shell | `export TABSTACK_API_KEY=your-key`, then run again |
 | `docs_lookup failed: Error: 401 Unauthorized - Invalid token` | The key is wrong or revoked | Copy the key again from the console |
-| `Set TABSTACK_API_KEY in the environment first.` | `npm run all` without a key | Export the key first |
 | `Ollama is not reachable at http://localhost:11434; skipping the agent loop.` | Ollama is not running | Start it with `ollama serve`, or set `OLLAMA_URL` |
 | `Ollama is up but qwen3:8b is not pulled; skipping the agent loop (ollama pull qwen3:8b).` | The model is missing | `ollama pull qwen3:8b`, or set `AGENT_MODEL` |
 | `usage: npm run lookup -- "your question"` | `npm run lookup` with no question | Put the question after `--` |

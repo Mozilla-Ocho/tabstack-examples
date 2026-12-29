@@ -1,6 +1,11 @@
 import { createHash } from 'node:crypto';
 import Tabstack from '@tabstack/sdk';
 
+if (!process.env.TABSTACK_API_KEY) {
+  console.error('Set TABSTACK_API_KEY first.');
+  process.exit(1);
+}
+
 export const client = new Tabstack(); // reads TABSTACK_API_KEY from the environment
 
 export interface Provenance {

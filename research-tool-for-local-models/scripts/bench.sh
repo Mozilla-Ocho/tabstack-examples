@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-: "${TABSTACK_API_KEY:?Set TABSTACK_API_KEY in the environment}"
+: "${TABSTACK_API_KEY:?Set TABSTACK_API_KEY first.}"
 
 if ! curl -s -m 2 "http://localhost:18080/search?q=ping&format=json" >/dev/null; then
   echo "Starting local SearXNG (latency comparison only)..."

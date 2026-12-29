@@ -125,7 +125,7 @@ Code: [src/homepage.ts](src/homepage.ts) (schema and extract call), [src/researc
 
 | Message | Cause | Fix |
 |---|---|---|
-| `TabstackError: The TABSTACK_API_KEY environment variable is missing or empty` | The key is not set in this shell | `export TABSTACK_API_KEY=your-key`, then run again |
+| `Set TABSTACK_API_KEY first.` | The key is not set in this shell | `export TABSTACK_API_KEY=your-key`, then run again |
 | `ERROR 401 401 Unauthorized - Invalid token` | The key is wrong or revoked | Copy the key again from the console |
 | A fact is null and listed in `dropped_unsourced` | The report cited it with a marker that matches no cited page | Expected; the record keeps only sourced facts. Rerun, or read the cited pages yourself |
 | `funding` fields are null | The company has no funding history the research found (a nonprofit, for example) | Expected; `mozilla.org` returns null funding |

@@ -2,6 +2,11 @@
 // with every stream event passed to onEvent as it arrives and the timings recorded.
 import Tabstack from '@tabstack/sdk'
 
+if (!process.env.TABSTACK_API_KEY) {
+  console.error('Set TABSTACK_API_KEY first.')
+  process.exit(1)
+}
+
 const client = new Tabstack() // reads TABSTACK_API_KEY
 
 // Fail a stream that goes quiet this long. The writing phase is silent for

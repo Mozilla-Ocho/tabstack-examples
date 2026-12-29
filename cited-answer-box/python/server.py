@@ -10,7 +10,7 @@ import httpx
 from tabstack import APITimeoutError, Tabstack
 
 if not os.environ.get("TABSTACK_API_KEY"):
-    sys.exit("Set TABSTACK_API_KEY first")
+    sys.exit("Set TABSTACK_API_KEY first.")
 
 PORT = int(os.environ.get("PORT", "3006"))
 SILENCE_SECONDS = 90  # fail a stream that sends no event for this long

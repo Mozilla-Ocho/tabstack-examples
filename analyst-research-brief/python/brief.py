@@ -7,7 +7,7 @@ from urllib.parse import urljoin, urlparse
 from tabstack import AsyncTabstack
 
 if not os.environ.get("TABSTACK_API_KEY"):
-    sys.exit("Set TABSTACK_API_KEY first")
+    sys.exit("Set TABSTACK_API_KEY first.")
 
 client = AsyncTabstack()
 QUESTION = (

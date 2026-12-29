@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-: "${TABSTACK_API_KEY:?Set TABSTACK_API_KEY in the environment}"
+: "${TABSTACK_API_KEY:?Set TABSTACK_API_KEY first.}"
 MODEL="${OLLAMA_MODEL:-qwen3:8b}"
 
 if ! curl -s -m 2 http://localhost:11434/api/tags >/dev/null; then

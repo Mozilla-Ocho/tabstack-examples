@@ -133,7 +133,7 @@ Code: [src/tasks.ts](src/tasks.ts) (the 5 tasks, guardrails, limits and dummy an
 
 | Message | Cause | Fix |
 |---|---|---|
-| `TabstackError: The TABSTACK_API_KEY environment variable is missing or empty` | The key is not set in this shell | `export TABSTACK_API_KEY=your-key`, then run again |
+| `Set TABSTACK_API_KEY first.` | The key is not set in this shell | `export TABSTACK_API_KEY=your-key`, then run again |
 | `HTTP/SDK error: 401 Error: 401 Unauthorized - Invalid token` | The key is wrong or revoked | Copy the key again from the console |
 | `No task matches <id>. Tasks: google-flights-deeplink, caltrain-trip, bart-planner-direct, kahoot-pin, sfmta-direct` | The task id after `--` is not in `src/tasks.ts` | Use one of the listed ids |
 | `error: 'MAX_ITERATIONS'`, `finalAnswer: "Maximum iterations reached without completing the task."` | The agent used every iteration without an answer | Rerun, make the task more specific, or start on a URL closer to the answer |

@@ -31,7 +31,7 @@ const OFFICIAL_SUFFIXES = ['.gov', '.mil', '.uscourts.gov'];
 const OFFICIAL_HOSTS = ['finra.org', 'fca.org.uk', 'occ.treas.gov'];
 
 if (!process.env.TABSTACK_API_KEY) {
-  console.error('TABSTACK_API_KEY is not set. Export it, then run again.');
+  console.error('Set TABSTACK_API_KEY first.');
   process.exit(1);
 }
 

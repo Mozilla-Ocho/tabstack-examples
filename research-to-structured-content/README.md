@@ -147,7 +147,7 @@ Edit the outline and brief shapes in `src/schemas.ts`, and the instructions in `
 
 | Message | Cause | Fix |
 |---|---|---|
-| `TabstackError: The TABSTACK_API_KEY environment variable is missing or empty` | The key is not set in this shell | `export TABSTACK_API_KEY=your-key`, then run again |
+| `Set TABSTACK_API_KEY first.` | The key is not set in this shell | `export TABSTACK_API_KEY=your-key`, then run again |
 | `"errors": ["A: 401 Unauthorized - Invalid token\n", ...]` in the summary | The key is wrong or revoked | Copy the key again from the console |
 | `research returned no cited pages` | The research call finished without cited pages | Rerun; Flow A needs a cited page as its `/generate/json` URL |
 | `verbatim quotes N/M` with N below M | A quote in the brief does not appear word for word on the page | Read the quote in `out/brief-<page>.json`; the exit code is 1 |

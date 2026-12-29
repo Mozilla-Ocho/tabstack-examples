@@ -68,7 +68,7 @@ verdict: yes  first event 0.3s  complete 8.5s  actions 1
 
 | Message | Cause | Fix |
 |---|---|---|
-| `TabstackError: The TABSTACK_API_KEY environment variable is missing or empty` | The key is not set in this shell | `export TABSTACK_API_KEY=your-key` in the same terminal, then run again |
+| `Set TABSTACK_API_KEY first.` | The key is not set in this shell | `export TABSTACK_API_KEY=your-key` in the same terminal, then run again |
 | `401 Unauthorized - Invalid token` | The key is wrong, revoked, or has extra characters | Copy the key again from the [console](https://console.tabstack.ai) |
 | `npm warn EBADENGINE Unsupported engine` during `npm install` | Node.js is older than the example needs | Install Node.js 20.11 or later; check with `node -v` |
 

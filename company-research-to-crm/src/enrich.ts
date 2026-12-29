@@ -9,6 +9,11 @@ import { validate, type CompanyRecord, type Fact, type NewsItem } from './record
 const CREDITS = { extractJson: 50, researchFastAction: 250 } // docs.tabstack.ai/pricing
 const CONCURRENCY = 3
 
+if (!process.env.TABSTACK_API_KEY) {
+  console.error('Set TABSTACK_API_KEY first.')
+  process.exit(1)
+}
+
 const client = new Tabstack()
 const isUnknown = (s: string | undefined | null) => !s || /^(unknown|n\/a|none|not (stated|available|found))\b/i.test(s.trim())
 

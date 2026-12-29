@@ -8,6 +8,11 @@ import { join } from 'node:path';
 import { QUESTION, COMPANY_IR_HOME, MARKET_SCHEMA, RELEASES_SCHEMA, FINANCIALS_SCHEMA } from './config.js';
 import { renderBrief, type FigureRow, type ModeRun, type ExtractResult } from './brief.js';
 
+if (!process.env.TABSTACK_API_KEY) {
+  console.error('Set TABSTACK_API_KEY first.');
+  process.exit(1);
+}
+
 const client = new Tabstack();
 const MODES = (process.env.MODES ?? 'fast').split(',').map((m) => m.trim()).filter(Boolean);
 const MAX_MARKET_PAGES = Number(process.env.MAX_MARKET_PAGES ?? 8);

@@ -135,7 +135,7 @@ Code: [src/answer.mjs](src/answer.mjs) (the research call, timings, marker resol
 
 | Message | Cause | Fix |
 |---|---|---|
-| `TabstackError: The TABSTACK_API_KEY environment variable is missing or empty` on `npm start` | The key is not set in this shell | `export TABSTACK_API_KEY=your-key`, then start again |
+| `Set TABSTACK_API_KEY first.` on `npm start` | The key is not set in this shell | `export TABSTACK_API_KEY=your-key`, then start again |
 | `event: failed` with `"message":"401 Unauthorized - Invalid token\n"`; server log `failed 401 Unauthorized - Invalid token` | The key is wrong or revoked | Copy the key again from the console and restart the server |
 | `q must be 1 to 10,000 characters` | The `q` parameter is empty or too long | Send a question of 1 to 10,000 characters |
 | `Error: listen EADDRINUSE: address already in use :::3006` | Port 3006 is in use | `PORT=3007 npm start` |

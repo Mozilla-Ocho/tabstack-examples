@@ -9,6 +9,11 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { TASKS, type TaskDef } from './tasks.ts';
 
+if (!process.env.TABSTACK_API_KEY) {
+  console.error('Set TABSTACK_API_KEY first.');
+  process.exit(1);
+}
+
 const client = new Tabstack(); // reads TABSTACK_API_KEY
 
 const args = process.argv.slice(2);

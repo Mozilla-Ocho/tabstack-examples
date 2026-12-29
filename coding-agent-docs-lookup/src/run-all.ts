@@ -4,7 +4,7 @@ import { runExtractBench } from './bench-extract.ts';
 import { runAgent } from './agent.ts';
 
 if (!process.env.TABSTACK_API_KEY) {
-  console.error('Set TABSTACK_API_KEY in the environment first.');
+  console.error('Set TABSTACK_API_KEY first.');
   process.exit(1);
 }
 

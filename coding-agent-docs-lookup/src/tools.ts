@@ -2,6 +2,11 @@
 // and fetch_docs_page (/extract/markdown). The key comes from TABSTACK_API_KEY.
 import Tabstack from '@tabstack/sdk';
 
+if (!process.env.TABSTACK_API_KEY) {
+  console.error('Set TABSTACK_API_KEY first.');
+  process.exit(1);
+}
+
 export const client = new Tabstack();
 
 // ---------- Tool definitions (JSON Schema; OpenAI, Ollama and Anthropic-style

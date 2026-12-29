@@ -3,6 +3,11 @@
 import Tabstack from "@tabstack/sdk";
 
 // The SDK reads TABSTACK_API_KEY from the environment.
+if (!process.env.TABSTACK_API_KEY) {
+  console.error("Set TABSTACK_API_KEY first.");
+  process.exit(1);
+}
+
 export const client = new Tabstack();
 
 export type Source = { url: string; title: string | null; claims: string[] };

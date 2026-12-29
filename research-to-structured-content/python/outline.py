@@ -6,7 +6,7 @@ import sys
 from tabstack import APIStatusError, Tabstack
 
 if not os.environ.get("TABSTACK_API_KEY"):
-    sys.exit("Set TABSTACK_API_KEY first")
+    sys.exit("Set TABSTACK_API_KEY first.")
 
 client = Tabstack()
 TOPIC = sys.argv[1] if len(sys.argv) > 1 else (

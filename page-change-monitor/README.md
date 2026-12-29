@@ -138,7 +138,7 @@ Code: [src/run.ts](src/run.ts) (run loop and guards), [src/targets.ts](src/targe
 
 | Message | Cause | Fix |
 |---|---|---|
-| `TabstackError: The TABSTACK_API_KEY environment variable is missing or empty` | The key is not set in this shell | `export TABSTACK_API_KEY=your-key`, then run again |
+| `Set TABSTACK_API_KEY first.` | The key is not set in this shell | `export TABSTACK_API_KEY=your-key`, then run again |
 | `api-error ... 401 Unauthorized - Invalid token` on every target | The key is wrong or revoked | Copy the key again from the console |
 | `offsite ... served from <host>; snapshot kept, no diff` | The site answered with a page on another host, such as a bot check | The guard is working; that page never produces a diff. The Federal Register target does this on every run |
 | `first good snapshot; baseline stored` on every run | `state/` was deleted or the run happens in a new folder | Keep `state/` between runs |

@@ -19,6 +19,11 @@ const MAX_SECTION_PAGES = 3; // per section, following ?page=N
 const CHUNK_MAX_CHARS = 1800;
 const CREDITS_PER_CALL = 10; // docs pricing: Extract (Markdown) = 10 credits per call
 
+if (!process.env.TABSTACK_API_KEY) {
+  console.error("Set TABSTACK_API_KEY first.");
+  process.exit(1);
+}
+
 const client = new Tabstack();
 const OUT = fileURLToPath(new URL("../out/", import.meta.url));
 mkdirSync(`${OUT}pages`, { recursive: true });

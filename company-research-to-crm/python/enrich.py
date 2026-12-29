@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from tabstack import AsyncTabstack
 
 if not os.environ.get("TABSTACK_API_KEY"):
-    sys.exit("Set TABSTACK_API_KEY first")
+    sys.exit("Set TABSTACK_API_KEY first.")
 
 client = AsyncTabstack()
 DOMAIN = sys.argv[1] if len(sys.argv) > 1 else "mozilla.ai"

@@ -11,7 +11,7 @@ import { shapeOf, compareShapes, type ShapeCompare } from './shape.js';
 import { diffLists, type ListDiff } from './diff.js';
 
 if (!process.env.TABSTACK_API_KEY) {
-  console.error('Set TABSTACK_API_KEY in the environment.');
+  console.error('Set TABSTACK_API_KEY first.');
   process.exit(1);
 }
 

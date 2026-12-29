@@ -154,7 +154,7 @@ To use the tools in your own harness, copy the two calls from `src/tabstack.ts` 
 
 | Message | Cause | Fix |
 |---|---|---|
-| `TABSTACK_API_KEY: Set TABSTACK_API_KEY in the environment` | The key is not set in this shell | `export TABSTACK_API_KEY=your-key`, then run again |
+| `TABSTACK_API_KEY: Set TABSTACK_API_KEY first.` | The key is not set in this shell | `export TABSTACK_API_KEY=your-key`, then run again |
 | `401 Unauthorized - Invalid token` | The key is wrong or revoked | Copy the key again from the console |
 | `error: Ollama returned 404: {"error":"model 'name' not found"}` in `npm run chat` | The model in `OLLAMA_MODEL` is not pulled | `ollama pull <model>`; `npm start` pulls it for you |
 | A case shows `FAIL` with `"calledExpectedTool":false` | The model answered without calling the tool the case expects | Try another model with tool calling, or run again; small models vary between runs |
