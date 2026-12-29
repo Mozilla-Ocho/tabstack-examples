@@ -94,6 +94,21 @@ A diff entry from an earlier live run ([sample-output/diff-excerpt.json](sample-
 
 Two of these entries are read differences, not page changes. In the sample, the page still showed `β`; `/extract/json` returned another character in its place. In the second live run above, one story came back with a relative URL (`item?id=51109643`) on one read and an absolute URL on the other, so the diff counted it as both removed and added. The full run record is in [sample-output/run-excerpt.json](sample-output/run-excerpt.json).
 
+## Python
+
+`python/monitor.py` is the monitor from the docs page in Python: a markdown hash gate, `extract.json` into a fixed schema, guards on origin status, final host and empty lists, and a keyed diff. It writes `monitor-state/` and `changes.json` in the folder you run it from. The code is explained on [Monitor pages and send a change feed](https://docs.tabstack.ai/use-cases/page-monitor).
+
+It needs Python 3.9 or later and the Tabstack Python SDK:
+
+```bash
+cd tabstack-examples/page-change-monitor
+pip install tabstack
+export TABSTACK_API_KEY=your-key
+python python/monitor.py   # run it twice: the first run stores a baseline
+```
+
+In live runs the first run cost 180 credits, a run where nothing changed 30, and a run where one page changed 80.
+
 ## Cost per run
 
 | Call | When | Credits |
