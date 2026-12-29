@@ -1,0 +1,23 @@
+{
+  "name": "tabstack-example-help-center-import",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Import a help center and a PDF as markdown chunks with source URLs, ready to embed. Tabstack /extract/markdown.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "tsx src/import.ts",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@tabstack/sdk": "^2.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2"
+  }
+}

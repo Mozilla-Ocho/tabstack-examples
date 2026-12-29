@@ -1,0 +1,77 @@
+{
+  "run_at": "2026-12-29T20:11:51.746Z",
+  "wall_seconds": 12.5,
+  "index": "https://support.signal.org/hc/en-us",
+  "discovery": {
+    "categories": 5,
+    "sections": 5,
+    "articles_discovered": 163,
+    "calls": 14
+  },
+  "import": {
+    "articles_read": 25,
+    "pdf_read": true,
+    "chunks": 152
+  },
+  "calls": {
+    "total": 40,
+    "ok": 40,
+    "failed": 0
+  },
+  "credits_estimated": 400,
+  "latency_ms": {
+    "discovery": {
+      "n": 14,
+      "p50": 1221,
+      "p95": 1787,
+      "max": 1787
+    },
+    "articles": {
+      "n": 25,
+      "p50": 984,
+      "p95": 1546,
+      "max": 1767
+    },
+    "pdf": {
+      "n": 1,
+      "p50": 667,
+      "p95": 667,
+      "max": 667
+    }
+  },
+  "cache_states": {
+    "bypass": 40
+  },
+  "final_url_header_present": 2,
+  "pages": [
+    {
+      "url": "https://support.signal.org/hc/en-us/articles/10074659364122-Backups-and-Device-Transfers-on-Signal",
+      "type": "article",
+      "title": "Backups and Device Transfers on Signal",
+      "chars": 2198,
+      "chunks": 2
+    },
+    {
+      "url": "https://support.signal.org/hc/en-us/articles/11228705649690-Two-factor-authentication-and-TOTP-Time-based-One-Time-Password",
+      "type": "article",
+      "title": "Two factor authentication and TOTP (Time-based One-Time Password)",
+      "chars": 2215,
+      "chunks": 2
+    },
+    {
+      "url": "https://support.signal.org/hc/en-us/articles/11338514641306-Screen-security-blocking-Google-Gemini-and-Siri-AI",
+      "type": "article",
+      "title": "Screen security: blocking Google Gemini and Siri AI",
+      "chars": 3100,
+      "chunks": 9
+    },
+    {
+      "url": "https://signal.org/docs/specifications/x3dh/x3dh.pdf",
+      "type": "pdf",
+      "title": "The X3DH Key Agreement Protocol",
+      "chars": 20738,
+      "chunks": 24,
+      "page_count": 11
+    }
+  ]
+}
