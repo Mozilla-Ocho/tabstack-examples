@@ -1,0 +1,27 @@
+{
+  "name": "tabstack-example-coding-agent-docs-lookup",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Two function tools for a coding agent: docs_lookup (Tabstack /research) and fetch_docs_page (/extract/markdown), with a local-model agent loop and benchmarks.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "tsx src/agent.ts",
+    "lookup": "tsx src/lookup.ts",
+    "bench": "tsx src/bench-research.ts",
+    "bench:extract": "tsx src/bench-extract.ts",
+    "all": "tsx src/run-all.ts",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@tabstack/sdk": "^2.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2"
+  }
+}

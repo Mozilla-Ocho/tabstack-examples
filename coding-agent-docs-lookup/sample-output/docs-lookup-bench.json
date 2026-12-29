@@ -1,0 +1,1457 @@
+{
+  "summary": {
+    "calls": 20,
+    "ok": 20,
+    "nocache": false,
+    "complete": {
+      "n": 20,
+      "min": 3985,
+      "p50": 7502,
+      "p90": 11092,
+      "max": 11499,
+      "mean": 7758
+    },
+    "firstEvent": {
+      "n": 20,
+      "min": 184,
+      "p50": 210,
+      "p90": 348,
+      "max": 519,
+      "mean": 244
+    },
+    "searchDone": {
+      "n": 20,
+      "min": 1598,
+      "p50": 1985,
+      "p90": 2636,
+      "max": 2714,
+      "mean": 2048
+    },
+    "writing": {
+      "n": 20,
+      "min": 2387,
+      "p50": 5553,
+      "p90": 9218,
+      "max": 9572,
+      "mean": 5710
+    },
+    "actions": 20,
+    "credits": 5000,
+    "sourcesPerAnswer": {
+      "n": 20,
+      "min": 2,
+      "p50": 4,
+      "p90": 6,
+      "max": 8,
+      "mean": 4
+    },
+    "answersWithOfficialSource": 18,
+    "verdictChecks": 14,
+    "verdictCorrect": 14,
+    "verdictMissing": 0,
+    "patternsPassed": 18
+  },
+  "rows": [
+    {
+      "id": "q01-py-utcnow",
+      "kind": "deprecation",
+      "question": "Is datetime.datetime.utcnow() deprecated?",
+      "key": "Deprecated since 3.12; use datetime.now(tz=UTC) / datetime.now(timezone.utc).",
+      "result": {
+        "ok": true,
+        "answer": "VERDICT: yes. `datetime.datetime.utcnow()` is deprecated since Python **3.12** [1][2][3]. For developers writing code today in Python 3.12+, the official documentation recommends using `datetime.datetime.now(datetime.timezone.utc)` or its alias `datetime.datetime.now(datetime.UTC)` instead [1][2][3]. The primary reason for this deprecation is that `datetime.datetime.utcnow()` returns a **naive** `datetime` object, meaning it lacks timezone information (`tzinfo` is `None`). This can lead to ambiguities and errors when performing operations like comparisons or arithmetic with timezone-**aware** `datetime` objects [1][4][5]. The recommended alternatives return an aware `datetime` object, clearly indicating it's in UTC, which is preferred for robust time handling [1][5]. The deprecation was officially implemented in Python **3.12** following discussions among core developers [6][7].",
+        "verdict": "yes",
+        "sources": [
+          {
+            "n": 1,
+            "title": "datetime — Basic date and time types — Python 3.12.15 documentation",
+            "url": "https://docs.python.org/3.12/library/datetime.html?highlight=utcnow",
+            "domain": "docs.python.org"
+          },
+          {
+            "n": 2,
+            "title": "datetime — Basic date and time types — Python 3.15.2 documentation",
+            "url": "https://docs.python.org/3/library/datetime.html?featured_on=pythonbytes",
+            "domain": "docs.python.org"
+          },
+          {
+            "n": 3,
+            "title": "Python documentation https://docs.python.org datetime — Basic date and time types",
+            "url": "https://docs.python.org/3/library/datetime.html",
+            "domain": "docs.python.org"
+          },
+          {
+            "n": 4,
+            "title": "Using Python datetime to Work With Dates and Times – Real Python",
+            "url": "https://realpython.com/python-datetime",
+            "domain": "realpython.com"
+          },
+          {
+            "n": 5,
+            "title": "How to Get the Current Time in UTC in Python | Dewiride Developer Blogs",
+            "url": "https://devblogs.dewiride.com/blog/how-to-get-the-current-time-in-utc-in-python",
+            "domain": "devblogs.dewiride.com"
+          },
+          {
+            "n": 6,
+            "title": "Deprecating `utcnow` and `utcfromtimestamp` - Core Development - Discussions on Python.org",
+            "url": "https://discuss.python.org/t/deprecating-utcnow-and-utcfromtimestamp/26221",
+            "domain": "discuss.python.org"
+          },
+          {
+            "n": 7,
+            "title": "Deprecate `utcnow` and `utcfromtimestamp` · Issue #103857 · python/cpython · GitHub",
+            "url": "https://github.com/python/cpython/issues/103857",
+            "domain": "github.com"
+          }
+        ],
+        "actions": 1,
+        "totalPagesAnalyzed": 7,
+        "executedQueries": [
+          "python datetime utcnow deprecation 3.12",
+          "python datetime utcnow change log",
+          "python datetime utcnow official documentation",
+          "python datetime utcnow replacement 2026",
+          "python datetime utcnow signature 3.12"
+        ],
+        "timing": {
+          "firstEventMs": 360,
+          "completeMs": 11499,
+          "events": {
+            "task:trace_context": 360,
+            "start": 360,
+            "planning:start": 360,
+            "planning:end": 1214,
+            "iteration:start": 1215,
+            "searching:start": 1215,
+            "searching:end": 1926,
+            "iteration:end": 1926,
+            "writing:start": 1927,
+            "writing:end": 11499,
+            "complete": 11499
+          }
+        }
+      },
+      "auto": {
+        "verdictOk": true,
+        "patternsOk": true,
+        "missing": [],
+        "officialSources": 4
+      }
+    },
+    {
+      "id": "q02-node-fs-rm",
+      "kind": "signature",
+      "question": "What is the current signature of fs.rm in Node.js, and which options does it take?",
+      "key": "fs.rm(path[, options], callback); options force, maxRetries, recursive, retryDelay. Added v14.14.0.",
+      "result": {
+        "ok": true,
+        "answer": "The current signature for removing files and directories in Node.js is primarily offered through the promise-based `fsPromises.rm(path[, options])` or the synchronous `fs.rmSync(path[, options])` [1]. Both methods accept a `path` (which can be a string, Buffer, or URL) and an optional `options` object [1]. This API was added in **v14.14.0** and is the recommended approach for file system removal today, superseding the `recursive` option of `fs.rmdir()` which was deprecated and removed in Node **25** [1][2]. The `options` object supports: `force` (a **boolean**, default `false`, ignores exceptions if `path` doesn't exist), `maxRetries` (an **integer**, default `0`, specifies retry attempts for certain errors, ignored if `recursive` is not `true`), `recursive` (a **boolean**, default `false`, enables recursive directory removal), and `retryDelay` (an **integer**, default `100` milliseconds, time between retries, also ignored if `recursive` is not `true`) [1].",
+        "verdict": null,
+        "sources": [
+          {
+            "n": 1,
+            "title": "File system | Node.js v26.15.0 Documentation",
+            "url": "http://nodejs.org/dist/latest/docs/api/fs.html",
+            "domain": "nodejs.org"
+          },
+          {
+            "n": 2,
+            "title": "Delete Files and Directories in Node.js with fs.rm ()",
+            "url": "https://codezup.com/remove-files-directory-file-system-node-js-tutorial",
+            "domain": "codezup.com"
+          }
+        ],
+        "actions": 1,
+        "totalPagesAnalyzed": 2,
+        "executedQueries": [
+          "node.js fs.rm signature 2026",
+          "node.js fs.rm options",
+          "node.js fs.rm documentation",
+          "node.js fs.rm deprecation notice",
+          "node.js fs.rm changelog 2026"
+        ],
+        "timing": {
+          "firstEventMs": 519,
+          "completeMs": 8709,
+          "events": {
+            "task:trace_context": 519,
+            "start": 519,
+            "planning:start": 519,
+            "planning:end": 1044,
+            "iteration:start": 1044,
+            "searching:start": 1044,
+            "searching:end": 2636,
+            "iteration:end": 2636,
+            "writing:start": 2637,
+            "writing:end": 8707,
+            "complete": 8709
+          }
+        }
+      },
+      "auto": {
+        "verdictOk": null,
+        "patternsOk": true,
+        "missing": [],
+        "officialSources": 1
+      }
+    },
+    {
+      "id": "q03-node-existssync",
+      "kind": "review",
+      "question": "A code review comment says fs.existsSync is deprecated in Node.js and must be replaced. Is that comment correct?",
+      "key": "Incorrect: fs.exists() (callback) is deprecated (DEP0034); fs.existsSync() is not deprecated.",
+      "result": {
+        "ok": true,
+        "answer": "VERDICT: no. The code review comment is incorrect; `fs.existsSync()` is **not deprecated** in Node.js. It was explicitly **undeprecated** in Node.js **6.8.0** [1]. The current Node.js v26.15.0 documentation confirms this, stating, \"`fs.exists()` is deprecated, but `fs.existsSync()` is not.\" The current signature is `fs.existsSync(path)`, which returns `true` if the path exists and `false` otherwise [2]. While `fs.exists()` remains deprecated due to its inconsistent callback pattern and propensity for race conditions, `fs.existsSync()` does not suffer from the callback issue and is suitable for synchronous checks where blocking the event loop is acceptable (e.g., CLI scripts or application startup) [2][3]. For asynchronous checks, `fs.promises.access()` or directly attempting file operations (like `fs.promises.readFile()`) and handling `ENOENT` errors are recommended to avoid race conditions [2][3].",
+        "verdict": "no",
+        "sources": [
+          {
+            "n": 1,
+            "title": "Node.js — Node.js 6.8.0 (Current)",
+            "url": "https://nodejs.org/en/blog/release/v6.8.0",
+            "domain": "nodejs.org"
+          },
+          {
+            "n": 2,
+            "title": "File system | Node.js v26.15.0 Documentation",
+            "url": "http://nodejs.org/dist/latest/docs/api/fs.html",
+            "domain": "nodejs.org"
+          },
+          {
+            "n": 3,
+            "title": "How to check if a file exists in Node.js - Flavio Copes",
+            "url": "https://flaviocopes.com/how-to-check-if-file-exists-node",
+            "domain": "flaviocopes.com"
+          }
+        ],
+        "actions": 1,
+        "totalPagesAnalyzed": 3,
+        "executedQueries": [
+          "Node.js fs.existsSync deprecated",
+          "Node.js fs.existsSync replacement",
+          "Node.js fs module changelog 2026",
+          "Node.js fs.existsSync official documentation",
+          "Node.js fs.existsSync version deprecated"
+        ],
+        "timing": {
+          "firstEventMs": 199,
+          "completeMs": 7884,
+          "events": {
+            "task:trace_context": 199,
+            "start": 207,
+            "planning:start": 207,
+            "planning:end": 1049,
+            "iteration:start": 1049,
+            "searching:start": 1049,
+            "searching:end": 2178,
+            "iteration:end": 2178,
+            "writing:start": 2178,
+            "writing:end": 7882,
+            "complete": 7884
+          }
+        }
+      },
+      "auto": {
+        "verdictOk": true,
+        "patternsOk": true,
+        "missing": [],
+        "officialSources": 2
+      }
+    },
+    {
+      "id": "q04-react-render",
+      "kind": "deprecation",
+      "question": "Is ReactDOM.render removed in React 19?",
+      "key": "Removed in React 19 (deprecated in 18); use createRoot from react-dom/client.",
+      "result": {
+        "ok": true,
+        "answer": "VERDICT: yes\n`ReactDOM.render` has been removed in React **19.0.0**, which was released on **December 5, 2024** [1][2][3]. This API was initially deprecated in **March 2022** with React **v18.0.0** [1]. For developers writing code today, the replacement is **`createRoot`**, which must be imported from **`react-dom/client`** [1][4]. The correct usage involves creating a root and then rendering the component, like so: `import { createRoot } from 'react-dom/client'; const root = createRoot(document.getElementById('root')); root.render(<App />);` [1][5]. Similarly, `ReactDOM.hydrate` was also removed and replaced by `ReactDOM.hydrateRoot` from `react-dom/client` [1][4].",
+        "verdict": "yes",
+        "sources": [
+          {
+            "n": 1,
+            "title": "React 19 Upgrade Guide – React",
+            "url": "https://react.dev/blog/2024/04/25/react-19-upgrade-guide",
+            "domain": "react.dev"
+          },
+          {
+            "n": 2,
+            "title": "Release 19.0.0 (December 5, 2024) · react/react · GitHub",
+            "url": "https://github.com/facebook/react/releases/tag/v19.0.0",
+            "domain": "github.com"
+          },
+          {
+            "n": 3,
+            "title": "Release 19.0.0 (December 5, 2024) · react/react",
+            "url": "https://github.com/react/react/releases/tag/v19.0.0",
+            "domain": "github.com"
+          },
+          {
+            "n": 4,
+            "title": "React DOM APIs – React",
+            "url": "https://react.dev/reference/react-dom",
+            "domain": "react.dev"
+          },
+          {
+            "n": 5,
+            "title": "createRoot – React",
+            "url": "https://react.dev/reference/react-dom/client/createRoot",
+            "domain": "react.dev"
+          }
+        ],
+        "actions": 1,
+        "totalPagesAnalyzed": 5,
+        "executedQueries": [
+          "ReactDOM.render removed React 19",
+          "React 19 ReactDOM API changes",
+          "React 19 migration guide ReactDOM",
+          "ReactDOM.createRoot React 19",
+          "React 19 deprecations official docs",
+          "ReactDOM.render deprecated version"
+        ],
+        "timing": {
+          "firstEventMs": 210,
+          "completeMs": 7551,
+          "events": {
+            "task:trace_context": 210,
+            "start": 217,
+            "planning:start": 217,
+            "planning:end": 1137,
+            "iteration:start": 1137,
+            "searching:start": 1139,
+            "searching:end": 1985,
+            "iteration:end": 1985,
+            "writing:start": 1985,
+            "writing:end": 7551,
+            "complete": 7551
+          }
+        }
+      },
+      "auto": {
+        "verdictOk": true,
+        "patternsOk": true,
+        "missing": [],
+        "officialSources": 4
+      }
+    },
+    {
+      "id": "q05-react-useactionstate",
+      "kind": "signature",
+      "question": "What is the signature of the useActionState hook and what does it return?",
+      "key": "const [state, formAction, isPending] = useActionState(fn, initialState, permalink?).",
+      "result": {
+        "ok": true,
+        "answer": "The `useActionState` hook in React 19 has the signature `useActionState(reducerAction, initialState, permalink?)` [1]. It accepts three parameters: `reducerAction`, which is the function executed when an Action is dispatched (receiving `previousState` and `actionPayload`), `initialState` for the initial state value, and an optional `permalink` string for progressive enhancement with Server Components [1]. This hook was introduced in React 19 and was previously known as `ReactDOM.useFormState` during Canary releases before being renamed and moved to the `react` package [2][3]. The `useActionState` hook returns an array containing exactly three values: the `current state`, a `dispatchAction` function to trigger the `reducerAction`, and an `isPending` boolean flag indicating if any dispatched Actions for this hook are currently in progress [1].",
+        "verdict": null,
+        "sources": [
+          {
+            "n": 1,
+            "title": "useActionState – React",
+            "url": "https://react.dev/reference/react/useActionState",
+            "domain": "react.dev"
+          },
+          {
+            "n": 2,
+            "title": "React v19 React https://react.dev › blog › 2024/12/05 › react-19",
+            "url": "https://react.dev/blog/2024/12/05/react-19",
+            "domain": "react.dev"
+          },
+          {
+            "n": 3,
+            "title": "Add `React.useActionState` by rickhanlonii · Pull Request #28491 · react/react · GitHub",
+            "url": "https://github.com/react/react/pull/28491",
+            "domain": "github.com"
+          }
+        ],
+        "actions": 1,
+        "totalPagesAnalyzed": 3,
+        "executedQueries": [
+          "React 19 useActionState signature",
+          "useActionState hook return value React 19",
+          "React 19 experimental features hook",
+          "React 19 action state management",
+          "useActionState official documentation 2026",
+          "React 19 changelog useActionState"
+        ],
+        "timing": {
+          "firstEventMs": 198,
+          "completeMs": 5583,
+          "events": {
+            "task:trace_context": 198,
+            "start": 201,
+            "planning:start": 201,
+            "planning:end": 1095,
+            "iteration:start": 1096,
+            "searching:start": 1096,
+            "searching:end": 2207,
+            "iteration:end": 2209,
+            "writing:start": 2209,
+            "writing:end": 5574,
+            "complete": 5583
+          }
+        }
+      },
+      "auto": {
+        "verdictOk": null,
+        "patternsOk": true,
+        "missing": [],
+        "officialSources": 2
+      }
+    },
+    {
+      "id": "q06-py-distutils",
+      "kind": "deprecation",
+      "question": "Is the distutils module still in the Python standard library?",
+      "key": "No: removed in Python 3.12 (PEP 632); use setuptools / packaging.",
+      "result": {
+        "ok": true,
+        "answer": "VERDICT: no\nThe `distutils` module is no longer part of the Python standard library as of **Python 3.12**, having been formally removed after being deprecated in **Python 3.10** [1][2][3][4][5]. This removal, specified by **PEP 632**, means that code attempting to `import distutils` directly in Python 3.12 will fail [1]. The last Python version to include `distutils` in its standard library was **Python 3.11** [2]. For developers writing code today, the recommended approach is to use the `setuptools` package, which has integrated its own vendored copy of `distutils` since its **60.0.0** release [6][7]. Specific `distutils` functionalities have direct replacements: for instance, `distutils.core.setup` should be replaced with `setuptools.setup`, `distutils.version` with the `packaging` package, `distutils.spawn.find_executable` with `shutil.which`, and `distutils.sysconfig` with the `sysconfig` module [1][6]. Modern build backends like `Flit-core`, `Hatchling`, `PDM-backend`, and `Poetry-core` are also recommended alternatives for packaging tasks [5][8].",
+        "verdict": "no",
+        "sources": [
+          {
+            "n": 1,
+            "title": "PEP 632 – Deprecate distutils module | peps.python.org",
+            "url": "https://peps.python.org/pep-0632",
+            "domain": "peps.python.org"
+          },
+          {
+            "n": 2,
+            "title": "distutils — Building and installing Python modules — Python 3.12.16 documentation",
+            "url": "https://docs.python.org/3.12/library/distutils.html",
+            "domain": "docs.python.org"
+          },
+          {
+            "n": 3,
+            "title": "What’s New In Python 3.12 — Python 3.12.16 documentation",
+            "url": "https://docs.python.org/3.12/whatsnew/3.12.html",
+            "domain": "docs.python.org"
+          },
+          {
+            "n": 4,
+            "title": "What’s New In Python 3.12 — Python 3.12.15 documentation",
+            "url": "https://docs.python.org/3.12/whatsnew/3.12.html?highlight=distutils",
+            "domain": "docs.python.org"
+          },
+          {
+            "n": 5,
+            "title": "Tool recommendations - Python Packaging User Guide",
+            "url": "https://packaging.python.org/guides/tool-recommendations",
+            "domain": "packaging.python.org"
+          },
+          {
+            "n": 6,
+            "title": "Porting from Distutils ¶",
+            "url": "https://setuptools.pypa.io/en/stable/deprecated/distutils-legacy.html",
+            "domain": "setuptools.pypa.io"
+          },
+          {
+            "n": 7,
+            "title": "Project Summaries - Python Packaging User Guide",
+            "url": "https://packaging.python.org/key_projects",
+            "domain": "packaging.python.org"
+          },
+          {
+            "n": 8,
+            "title": "Tool recommendations - Python Packaging User Guide",
+            "url": "https://packaging.python.org/en/latest/guides/tool-recommendations",
+            "domain": "packaging.python.org"
+          }
+        ],
+        "actions": 1,
+        "totalPagesAnalyzed": 8,
+        "executedQueries": [
+          "python 3.12 distutils status",
+          "python distutils deprecated version",
+          "python distutils removal notes",
+          "python setuptools vs distutils",
+          "python packaging alternatives distutils"
+        ],
+        "timing": {
+          "firstEventMs": 243,
+          "completeMs": 11092,
+          "events": {
+            "task:trace_context": 243,
+            "start": 247,
+            "planning:start": 247,
+            "planning:end": 1001,
+            "iteration:start": 1001,
+            "searching:start": 1001,
+            "searching:end": 1667,
+            "iteration:end": 1667,
+            "writing:start": 1667,
+            "writing:end": 11091,
+            "complete": 11092
+          }
+        }
+      },
+      "auto": {
+        "verdictOk": true,
+        "patternsOk": true,
+        "missing": [],
+        "officialSources": 7
+      }
+    },
+    {
+      "id": "q07-pandas-append",
+      "kind": "deprecation",
+      "question": "Can I still call DataFrame.append in pandas?",
+      "key": "No: removed in pandas 2.0 (deprecated 1.4); use pd.concat.",
+      "result": {
+        "ok": true,
+        "answer": "VERDICT: no. You can no longer call `DataFrame.append` in pandas 2.x. The method was **deprecated in pandas 1.4.0** (January 2022) and **removed entirely in pandas 2.0.0** (April 2023) [1][2][3][4]. In pandas 2.x and later, including the current stable **pandas 3.1.1** (November 4, 2026), attempting to use it will result in an `AttributeError: 'DataFrame' object has no attribute 'append'` [1][3]. The official and supported replacement for all use cases is the module-level function `pandas.concat()` [1][2][3]. For appending another DataFrame, use `df = pd.concat([df][other_df], ignore_index=True)` [1][4]. When appending a dictionary as a single row, first convert it to a DataFrame: `df = pd.concat([df, pd.DataFrame([new_row_dict])], ignore_index=True)` [1][3]. For building DataFrames in loops, the recommended efficient approach is to collect all rows (as dictionaries or DataFrames) into a list and then call `pd.DataFrame()` or `pd.concat()` once after the loop [1][2][3][4]. The method was removed due to its inefficiency, as it created a new DataFrame on every call, unlike the more optimized `pd.concat` [4][3].",
+        "verdict": "no",
+        "sources": [
+          {
+            "n": 1,
+            "title": "'DataFrame' object has no attribute 'append': pandas fix",
+            "url": "https://www.maazzindani.com/fix/dataframe-object-has-no-attribute-append",
+            "domain": "maazzindani.com"
+          },
+          {
+            "n": 2,
+            "title": "pandas.DataFrame.append — pandas 1.5.3 documentation",
+            "url": "https://pandas.pydata.org/pandas-docs/version/1.5.3/reference/api/pandas.DataFrame.append.html",
+            "domain": "pandas.pydata.org"
+          },
+          {
+            "n": 3,
+            "title": "How to Fix \"'DataFrame' object has no attribute 'append'\" — w3reference.com",
+            "url": "https://www.w3reference.com/blog/error-dataframe-object-has-no-attribute-append",
+            "domain": "w3reference.com"
+          },
+          {
+            "n": 4,
+            "title": "Pandas append: Why df.append is gone and how to add rows now | CodeForGeek",
+            "url": "https://codeforgeek.com/appending-dataframes-in-pandas",
+            "domain": "codeforgeek.com"
+          }
+        ],
+        "actions": 1,
+        "totalPagesAnalyzed": 4,
+        "executedQueries": [
+          "pandas DataFrame append deprecated",
+          "pandas 2.x append method",
+          "pandas append alternative 2026",
+          "pandas append changelog",
+          "pandas DataFrame append signature"
+        ],
+        "timing": {
+          "firstEventMs": 210,
+          "completeMs": 6178,
+          "events": {
+            "task:trace_context": 210,
+            "start": 215,
+            "planning:start": 215,
+            "planning:end": 1041,
+            "iteration:start": 1041,
+            "searching:start": 1041,
+            "searching:end": 1754,
+            "iteration:end": 1754,
+            "writing:start": 1754,
+            "writing:end": 6174,
+            "complete": 6178
+          }
+        }
+      },
+      "auto": {
+        "verdictOk": true,
+        "patternsOk": true,
+        "missing": [],
+        "officialSources": 1
+      }
+    },
+    {
+      "id": "q08-numpy-float",
+      "kind": "deprecation",
+      "question": "Is np.float still available in NumPy?",
+      "key": "No: removed in 1.24 (deprecated 1.20); use float or np.float64.",
+      "result": {
+        "ok": true,
+        "answer": "VERDICT: no.\nThe `np.float` alias is no longer available in NumPy. It was first deprecated in NumPy **1.20** and subsequently removed in NumPy **1.24** [1][2][3]. For a developer writing code today, attempting to use `np.float` will raise an `AttributeError` [1][4]. This alias was historically a reference to Python's built-in `float` type, leading to confusion [1][3]. To fix existing code, the recommended replacement depends on its usage: for a direct swap that maintains the exact behavior of the old `np.float(x)` (which returned a Python `float`), use the Python built-in `float` (e.g., `float(x)`) [1][2]. When specifying a NumPy data type for an array (e.g., in `dtype=...`), use `float` or `np.float64`, both of which result in the **64-bit** floating-point type `float64` [1][4][3]. Note that `np.float_` (with an underscore) was a different alias removed in NumPy **2.0**, and should also be replaced with `np.float64` [1][4].",
+        "verdict": "no",
+        "sources": [
+          {
+            "n": 1,
+            "title": "Replacing NumPy np.float With float or np.float64",
+            "url": "https://araqev.com/attributeerror-module-numpy-has-no-attribute-float",
+            "domain": "araqev.com"
+          },
+          {
+            "n": 2,
+            "title": "NumPy 1.24 removes np.float and np.int: check scalar calls before replacing them — Dale Wire",
+            "url": "https://dalewire.com/articles/2022-12-18-numpy-124-alias-removal-scalar-dtype-migration",
+            "domain": "dalewire.com"
+          },
+          {
+            "n": 3,
+            "title": "How to fix AttributeError: module 'numpy' has no attribute 'float'.",
+            "url": "https://iterixs.com/en/errores/python/numpy-has-no-attribute-float",
+            "domain": "iterixs.com"
+          },
+          {
+            "n": 4,
+            "title": "module 'numpy' has no attribute 'int', 'float', 'bool8' (Fix)",
+            "url": "https://honestkit.github.io/guides/numpy-has-no-attribute-int-float-bool8",
+            "domain": "honestkit.github.io"
+          }
+        ],
+        "actions": 1,
+        "totalPagesAnalyzed": 4,
+        "executedQueries": [
+          "numpy np.float availability 2026",
+          "numpy float type deprecated",
+          "numpy float alternative types",
+          "numpy deprecated aliases",
+          "numpy float signature 2026",
+          "numpy data types changelog"
+        ],
+        "timing": {
+          "firstEventMs": 219,
+          "completeMs": 5814,
+          "events": {
+            "task:trace_context": 219,
+            "start": 229,
+            "planning:start": 229,
+            "planning:end": 1145,
+            "iteration:start": 1145,
+            "searching:start": 1145,
+            "searching:end": 1638,
+            "iteration:end": 1638,
+            "writing:start": 1638,
+            "writing:end": 5813,
+            "complete": 5814
+          }
+        }
+      },
+      "auto": {
+        "verdictOk": true,
+        "patternsOk": true,
+        "missing": [],
+        "officialSources": 0
+      }
+    },
+    {
+      "id": "q09-requests-get",
+      "kind": "signature",
+      "question": "What is the signature of requests.get?",
+      "key": "requests.get(url, params=None, **kwargs).",
+      "result": {
+        "ok": true,
+        "answer": "The current signature for `requests.get` in the Requests library (version **2.34.2**) is `requests.get(url: _t.UriType, params: _t.ParamsType = None, **kwargs: Unpack[_t.GetKwargs]) → Response`. This method is designed to send a **GET** request and returns a `Response` object [1][2]. The `url` parameter, of type `_t.UriType`, is the required URL for the request. The `params` parameter is optional and defaults to `None`, accepting a dictionary, list of tuples, or bytes to be included in the query string [1][2]. The `**kwargs` parameter captures various optional arguments that the more general `requests.request` method accepts, including `headers`, `cookies`, `auth`, `timeout`, `allow_redirects`, `proxies`, `verify` for TLS certificate handling, `stream` for content download behavior, and `cert` for SSL client certificates [1][2]. The official documentation for version **2.34.2** does not indicate that this specific signature is deprecated; notable API changes, such as the parameter for streaming requests changing from `prefetch` to `stream`, occurred during the migration from Requests 0.x to 1.x [1][2][3].",
+        "verdict": null,
+        "sources": [
+          {
+            "n": 1,
+            "title": "Developer Interface — Requests 2.34.2 documentation",
+            "url": "http://docs.python-requests.org/en/latest/api",
+            "domain": "docs.python-requests.org"
+          },
+          {
+            "n": 2,
+            "title": "Developer Interface — Requests 2.34.2 documentation",
+            "url": "https://docs.python-requests.org/en/latest/api/?highlight=logging",
+            "domain": "docs.python-requests.org"
+          },
+          {
+            "n": 3,
+            "title": "Developer Interface — Requests 2.34.2 documentation",
+            "url": "https://requests.readthedocs.io/en/stable/api",
+            "domain": "requests.readthedocs.io"
+          }
+        ],
+        "actions": 1,
+        "totalPagesAnalyzed": 3,
+        "executedQueries": [
+          "requests.get signature 2026",
+          "python requests get method parameters",
+          "requests library get API reference",
+          "requests.get deprecated arguments",
+          "requests get function signature history"
+        ],
+        "timing": {
+          "firstEventMs": 184,
+          "completeMs": 9521,
+          "events": {
+            "task:trace_context": 184,
+            "start": 199,
+            "planning:start": 199,
+            "planning:end": 1109,
+            "iteration:start": 1109,
+            "searching:start": 1109,
+            "searching:end": 2204,
+            "iteration:end": 2204,
+            "writing:start": 2204,
+            "writing:end": 9514,
+            "complete": 9521
+          }
+        }
+      },
+      "auto": {
+        "verdictOk": null,
+        "patternsOk": false,
+        "missing": [
+          "/requests\\.get\\(\\s*url\\s*,\\s*params\\s*=\\s*None\\s*,\\s*\\*\\*kwargs\\s*\\)/"
+        ],
+        "officialSources": 1
+      }
+    },
+    {
+      "id": "q10-ts-importsnotusedasvalues",
+      "kind": "deprecation",
+      "question": "Is the importsNotUsedAsValues compiler option deprecated in TypeScript?",
+      "key": "Yes: deprecated in TS 5.0 (removed in 5.5); use verbatimModuleSyntax.",
+      "result": {
+        "ok": true,
+        "answer": "VERDICT: yes.\nThe `importsNotUsedAsValues` compiler option is deprecated in TypeScript 5.x. It was initially released in TypeScript **3.8** but was officially deprecated in **TypeScript 5.0** [1][2]. For developers using TypeScript **5.5** and later, this option no longer has any effect, meaning it doesn't alter compilation behavior even if specified [2]. TypeScript plans to make specifying this option an error in **TypeScript 6.0** [2]. Developers should use the `verbatimModuleSyntax` compiler option instead, as it replaces and improves upon the functionality `importsNotUsedAsValues` aimed to provide [1][3]. The change was introduced with the `verbatimModuleSyntax` feature, which was merged on **January 20, 2023** [4].",
+        "verdict": "yes",
+        "sources": [
+          {
+            "n": 1,
+            "title": "Backwards Compatibility - JavaScript With Syntax For Types.",
+            "url": "https://tslang.org/en/config/compiler-options/backwards-compatibility",
+            "domain": "tslang.org"
+          },
+          {
+            "n": 2,
+            "title": "TypeScript: Documentation - TypeScript 5.5",
+            "url": "http://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html",
+            "domain": "typescriptlang.org"
+          },
+          {
+            "n": 3,
+            "title": "TypeScript: TSConfig Option: importsNotUsedAsValues",
+            "url": "https://www.typescriptlang.org/tsconfig/importsNotUsedAsValues.html",
+            "domain": "typescriptlang.org"
+          },
+          {
+            "n": 4,
+            "title": "Add `verbatimModuleSyntax`, deprecate `importsNotUsedAsValues` and `preserveValueImports` by andrewbranch · Pull Request #52203 · microsoft/TypeScript · GitHub",
+            "url": "https://github.com/microsoft/TypeScript/pull/52203",
+            "domain": "github.com"
+          }
+        ],
+        "actions": 1,
+        "totalPagesAnalyzed": 4,
+        "executedQueries": [
+          "TypeScript importsNotUsedAsValues deprecated",
+          "TypeScript 5.x compiler options changes",
+          "TypeScript importsNotUsedAsValues alternative",
+          "TypeScript release notes 5.x deprecations",
+          "TypeScript module resolution options 2026"
+        ],
+        "timing": {
+          "firstEventMs": 196,
+          "completeMs": 7502,
+          "events": {
+            "task:trace_context": 196,
+            "start": 206,
+            "planning:start": 206,
+            "planning:end": 1252,
+            "iteration:start": 1252,
+            "searching:start": 1252,
+            "searching:end": 1946,
+            "iteration:end": 1946,
+            "writing:start": 1946,
+            "writing:end": 7502,
+            "complete": 7502
+          }
+        }
+      },
+      "auto": {
+        "verdictOk": true,
+        "patternsOk": true,
+        "missing": [],
+        "officialSources": 3
+      }
+    },
+    {
+      "id": "q11-go-ioutil",
+      "kind": "deprecation",
+      "question": "Is ioutil.ReadFile deprecated in Go?",
+      "key": "Yes: deprecated since Go 1.16; use os.ReadFile.",
+      "result": {
+        "ok": true,
+        "answer": "VERDICT: yes. The `ioutil.ReadFile` function in Go is **deprecated** as of **Go 1.16**. For developers writing new code today, the functionality is now provided by `os.ReadFile`, and this implementation should be preferred [1][2][3]. The `ioutil.ReadFile` function, with the signature `func ReadFile(filename string) ([]byte, error)`, now simply calls `os.ReadFile` internally [4][5]. This deprecation is part of a broader move where most functions from the `io/ioutil` package have been migrated to either the `io` or `os` packages [1][2].",
+        "verdict": "yes",
+        "sources": [
+          {
+            "n": 1,
+            "title": "ioutil package - io/ioutil - Go Packages",
+            "url": "https://pkg.go.dev/io/ioutil",
+            "domain": "pkg.go.dev"
+          },
+          {
+            "n": 2,
+            "title": "Package ioutil - The Go Programming Language",
+            "url": "https://go.dev/pkg/io/ioutil?m=old",
+            "domain": "go.dev"
+          },
+          {
+            "n": 3,
+            "title": "ioutil package - io/ioutil - Go Packages",
+            "url": "https://pkg.go.dev/io/ioutil?GOOS=darwin",
+            "domain": "pkg.go.dev"
+          },
+          {
+            "n": 4,
+            "title": "go/src/io/ioutil/ioutil.go at master · golang/go",
+            "url": "https://github.com/golang/go/blob/master/src/io/ioutil/ioutil.go",
+            "domain": "github.com"
+          },
+          {
+            "n": 5,
+            "title": "ioutil.go - - The Go Programming Language",
+            "url": "https://go.dev/src/io/ioutil/ioutil.go",
+            "domain": "go.dev"
+          }
+        ],
+        "actions": 1,
+        "totalPagesAnalyzed": 5,
+        "executedQueries": [
+          "go ioutil.ReadFile deprecated",
+          "go io package deprecated functions",
+          "go changelog ioutil.ReadFile",
+          "go os.ReadFile signature",
+          "go ioutil.ReadFile replacement"
+        ],
+        "timing": {
+          "firstEventMs": 226,
+          "completeMs": 3985,
+          "events": {
+            "task:trace_context": 226,
+            "start": 234,
+            "planning:start": 234,
+            "planning:end": 1019,
+            "iteration:start": 1019,
+            "searching:start": 1019,
+            "searching:end": 1598,
+            "iteration:end": 1598,
+            "writing:start": 1598,
+            "writing:end": 3985,
+            "complete": 3985
+          }
+        }
+      },
+      "auto": {
+        "verdictOk": true,
+        "patternsOk": true,
+        "missing": [],
+        "officialSources": 5
+      }
+    },
+    {
+      "id": "q12-go-slices-contains",
+      "kind": "signature",
+      "question": "What is the signature of slices.Contains in Go?",
+      "key": "func Contains[S ~[]E, E comparable](s S, v E) bool (Go 1.21).",
+      "result": {
+        "ok": true,
+        "answer": "The signature of `slices.Contains` in the Go standard library is `func Contains[S ~[]E, E comparable](s S, v E) bool` [1][2][3]. This function reports whether the value `v` is present in the slice `s`, returning `true` if found and `false` otherwise [1]. It requires the element type `E` to be **comparable** (meaning its values can be compared with `==`), and the match is exact and case-sensitive for strings [1]. The `slices` package, including `Contains`, was added in Go **1.21**; for Go versions before **1.21**, developers had to use custom functions or the experimental `x/exp/slices` package for Go **1.18** to **1.20** [1][4][5]. `slices.Contains` is not deprecated. For custom comparison logic, such as case-insensitive string matching or comparing struct fields, `slices.ContainsFunc` should be used, while `slices.Index` is available if the position of the value is needed [1][4].",
+        "verdict": null,
+        "sources": [
+          {
+            "n": 1,
+            "title": "How to Check if a Slice Contains a Value in Go with slices.Contains | Dewiride Developer Blogs",
+            "url": "https://devblogs.dewiride.com/blog/how-to-check-if-a-slice-contains-a-value-in-go-with-slices-contains",
+            "domain": "devblogs.dewiride.com"
+          },
+          {
+            "n": 2,
+            "title": "slices package - slices - Go Packages",
+            "url": "https://pkg.go.dev/slices?GOOS=linux",
+            "domain": "pkg.go.dev"
+          },
+          {
+            "n": 3,
+            "title": "slices package - slices - Go Packages",
+            "url": "http://pkg.go.dev/slices",
+            "domain": "pkg.go.dev"
+          },
+          {
+            "n": 4,
+            "title": "How to check if a slice contains a value in Go",
+            "url": "https://www.bytesizego.com/blog/go-slice-contains",
+            "domain": "bytesizego.com"
+          },
+          {
+            "n": 5,
+            "title": "How to Check If a Slice Contains an Element in Go",
+            "url": "https://freshman.tech/snippets/go/check-if-slice-contains-element",
+            "domain": "freshman.tech"
+          }
+        ],
+        "actions": 1,
+        "totalPagesAnalyzed": 5,
+        "executedQueries": [
+          "go slices.Contains signature 2026",
+          "go standard library slices package",
+          "go slices.Contains deprecated",
+          "go slices.Contains changelog",
+          "go slices.Contains API documentation"
+        ],
+        "timing": {
+          "firstEventMs": 190,
+          "completeMs": 5904,
+          "events": {
+            "task:trace_context": 190,
+            "start": 192,
+            "planning:start": 192,
+            "planning:end": 865,
+            "iteration:start": 865,
+            "searching:start": 865,
+            "searching:end": 1633,
+            "iteration:end": 1634,
+            "writing:start": 1634,
+            "writing:end": 5902,
+            "complete": 5904
+          }
+        }
+      },
+      "auto": {
+        "verdictOk": null,
+        "patternsOk": true,
+        "missing": [],
+        "officialSources": 2
+      }
+    },
+    {
+      "id": "q13-rust-uninitialized",
+      "kind": "deprecation",
+      "question": "Is std::mem::uninitialized deprecated in Rust?",
+      "key": "Yes: deprecated since 1.39; use MaybeUninit<T>.",
+      "result": {
+        "ok": true,
+        "answer": "VERDICT: yes\nYes, `std::mem::uninitialized` is deprecated in Rust. It was officially deprecated in Rust **1.39.0** [1]. The exact signature of the deprecated function is `pub unsafe fn uninitialized<T>() -> T` [1]. Developers writing code today should use [`std::mem::MaybeUninit<T>`](https://doc.rust-lang.org/std/mem/union.MaybeUninit.html) instead [1][2]. The primary reason for its deprecation is that `uninitialized` is inherently prone to undefined behavior (UB), as the Rust compiler assumes values are properly initialized for most types, making direct use of `uninitialized` almost always UB [1][3]. `MaybeUninit<T>`, introduced in Rust **1.36.0**, provides a safer and more principled way to handle uninitialized data by explicitly tracking its state, preventing immediate UB that `uninitialized` often caused, even for basic types like `bool` or integers [2][3]. The use of `mem::uninitialized` is now considered equivalent to `MaybeUninit::uninit().assume_init()`, which itself is only safe if initialization has genuinely occurred [4].",
+        "verdict": "yes",
+        "sources": [
+          {
+            "n": 1,
+            "title": "uninitialized in std::mem - Rust",
+            "url": "https://doc.rust-lang.org/std/mem/fn.uninitialized.html",
+            "domain": "doc.rust-lang.org"
+          },
+          {
+            "n": 2,
+            "title": "1892-uninitialized-uninhabited - The Rust RFC Book",
+            "url": "https://rust-lang.github.io/rfcs/1892-uninitialized-uninhabited.html",
+            "domain": "rust-lang.github.io"
+          },
+          {
+            "n": 3,
+            "title": "MaybeUninit in core::mem - Rust",
+            "url": "https://rust.docs.kernel.org/core/mem/union.MaybeUninit.html",
+            "domain": "rust.docs.kernel.org"
+          },
+          {
+            "n": 4,
+            "title": "Uninitialized memory - Learn unsafe Rust",
+            "url": "https://google.github.io/learn_unsafe_rust/advanced_unsafety/uninitialized.html",
+            "domain": "google.github.io"
+          }
+        ],
+        "actions": 1,
+        "totalPagesAnalyzed": 4,
+        "executedQueries": [
+          "rust std::mem::uninitialized deprecated",
+          "rust uninitialized memory safe replacement",
+          "rust mem uninitialized changelog 2026",
+          "rust uninitialized_memory API",
+          "rust unsafe code uninitialized memory"
+        ],
+        "timing": {
+          "firstEventMs": 348,
+          "completeMs": 7501,
+          "events": {
+            "task:trace_context": 348,
+            "start": 391,
+            "planning:start": 391,
+            "planning:end": 1365,
+            "iteration:start": 1365,
+            "searching:start": 1365,
+            "searching:end": 2108,
+            "iteration:end": 2108,
+            "writing:start": 2108,
+            "writing:end": 7501,
+            "complete": 7501
+          }
+        }
+      },
+      "auto": {
+        "verdictOk": true,
+        "patternsOk": true,
+        "missing": [],
+        "officialSources": 1
+      }
+    },
+    {
+      "id": "q14-express-req-param",
+      "kind": "deprecation",
+      "question": "Does req.param() still work in Express 5?",
+      "key": "No: removed in Express 5; use req.params, req.body or req.query.",
+      "result": {
+        "ok": true,
+        "answer": "VERDICT: no\nThe **`req.param()`** method has been **removed** in Express **5** and no longer works [1][2][3]. In Express 4, `req.param()` was deprecated and would issue a warning in the console, but it would still function [4]. Calling `req.param()` in Express 5 will result in a `TypeError: req.param is not a function` [4][3]. Developers writing code today for Express 5 must explicitly look for submitted parameter names in the **`req.params`**, **`req.body`**, or **`req.query`** objects, depending on their origin [1][2][3]. For example, route parameters (like `:id` in `/users/:id`) should be accessed via `req.params.id`, while query string parameters (`?name=value`) are in `req.query.name`, and request body parameters are in `req.body.name` [3].",
+        "verdict": "no",
+        "sources": [
+          {
+            "n": 1,
+            "title": "Upgrade to Express v5 · Express.js",
+            "url": "https://expressjs.com/en/guide/migrating-5",
+            "domain": "expressjs.com"
+          },
+          {
+            "n": 2,
+            "title": "Introducing Express v5: A New Era for the Node.js Framework · Express.js",
+            "url": "https://expressjs.com/en/blog/2024-10-15-v5-release/",
+            "domain": "expressjs.com"
+          },
+          {
+            "n": 3,
+            "title": "Express 5「req.param is not a function」の原因と直し方 | できない.dev",
+            "url": "https://dekinai.dev/express/req-param-is-not-a-function",
+            "domain": "dekinai.dev"
+          },
+          {
+            "n": 4,
+            "title": "Express を 4 から 5 に上げると動かなくなること | できない.dev",
+            "url": "https://dekinai.dev/upgrade/express/4-to-5",
+            "domain": "dekinai.dev"
+          }
+        ],
+        "actions": 1,
+        "totalPagesAnalyzed": 4,
+        "executedQueries": [
+          "Express 5 req.param() status",
+          "Express 5 deprecated methods",
+          "Express 5 routing parameters",
+          "Express 5 changelog req.param",
+          "Express 5 migration guide params",
+          "Express 5 official documentation req.param"
+        ],
+        "timing": {
+          "firstEventMs": 213,
+          "completeMs": 7183,
+          "events": {
+            "task:trace_context": 213,
+            "start": 220,
+            "planning:start": 220,
+            "planning:end": 1324,
+            "iteration:start": 1324,
+            "searching:start": 1324,
+            "searching:end": 2714,
+            "iteration:end": 2714,
+            "writing:start": 2714,
+            "writing:end": 7182,
+            "complete": 7183
+          }
+        }
+      },
+      "auto": {
+        "verdictOk": true,
+        "patternsOk": true,
+        "missing": [],
+        "officialSources": 2
+      }
+    },
+    {
+      "id": "q15-next-cookies-async",
+      "kind": "signature",
+      "question": "In the Next.js App Router, is cookies() from next/headers synchronous or async, and how do I call it?",
+      "key": "Async since Next.js 15: const cookieStore = await cookies(); sync access is deprecated.",
+      "result": {
+        "ok": true,
+        "answer": "VERDICT: yes, `cookies()` from `next/headers` in the Next.js App Router (Next.js 15+) is **asynchronous**. It became an async function starting with **`v15.0.0-RC`** [1][2]. To call it, you must use `await cookies()` to get the `cookieStore` object, then access methods like `.get()`, `.getAll()`, `.set()`, `.has()`, or `.delete()` on the awaited result [1][3]. For example: `const cookieStore = await cookies(); const theme = cookieStore.get('theme');` [1]. While synchronous access is temporarily supported in Next.js 15 for backward compatibility, this behavior will be deprecated in the future and logs warnings in development [1][2]. The recommended approach for developers writing code today is always to `await` the `cookies()` function [3].",
+        "verdict": "yes",
+        "sources": [
+          {
+            "n": 1,
+            "title": "cookies",
+            "url": "https://nextjs.org/docs/app/api-reference/functions/cookies?trk=article-ssr-frontend-pulse_little-text-block",
+            "domain": "nextjs.org"
+          },
+          {
+            "n": 2,
+            "title": "Upgrading: Version 15 | Next.js",
+            "url": "https://nextjs.org/docs/app/guides/upgrading/version-15",
+            "domain": "nextjs.org"
+          },
+          {
+            "n": 3,
+            "title": "How to get cookies server-side in a Next.js app - Flavio Copes",
+            "url": "https://flaviocopes.com/nextjs-cookies",
+            "domain": "flaviocopes.com"
+          }
+        ],
+        "actions": 1,
+        "totalPagesAnalyzed": 3,
+        "executedQueries": [
+          "next/headers cookies sync async",
+          "next.js 15 cookies() signature",
+          "next.js app router cookies access",
+          "next.js cookies() usage example",
+          "next.js 15 changelog cookies",
+          "next.js app router headers api"
+        ],
+        "timing": {
+          "firstEventMs": 189,
+          "completeMs": 8243,
+          "events": {
+            "task:trace_context": 189,
+            "start": 191,
+            "planning:start": 191,
+            "planning:end": 1125,
+            "iteration:start": 1125,
+            "searching:start": 1125,
+            "searching:end": 1719,
+            "iteration:end": 1719,
+            "writing:start": 1719,
+            "writing:end": 8206,
+            "complete": 8243
+          }
+        }
+      },
+      "auto": {
+        "verdictOk": null,
+        "patternsOk": true,
+        "missing": [],
+        "officialSources": 2
+      }
+    },
+    {
+      "id": "q16-openai-chatcompletion",
+      "kind": "review",
+      "question": "A code review comment suggests calling openai.ChatCompletion.create(...) with the openai Python package version 1.x. Will that work?",
+      "key": "No: removed in openai>=1.0; use client = OpenAI(); client.chat.completions.create(...).",
+      "result": {
+        "ok": true,
+        "answer": "VERDICT: no\nCalling `openai.ChatCompletion.create(...)` directly with the `openai` Python package version 1.x will **not** work. Version 1.x, released on **November 6, 2023**, represents a complete rewrite of the library, replacing previous module-level functions with an object-oriented client model [1][2][3][4]. The correct signature for chat completions in version 1.x is to first instantiate a client, for example, `client = OpenAI()`, and then call `client.chat.completions.create(...)` [1][2][5][6]. Attempting to use the old `openai.ChatCompletion.create()` syntax will result in an `AttributeError` [5]. Although a module-level client (e.g., `openai.chat.completions.create()`) is exposed, it is strongly discouraged for application code and is primarily intended for REPLs or notebooks, not production environments [1][6][4].",
+        "verdict": "no",
+        "sources": [
+          {
+            "n": 1,
+            "title": "v1.0.0 Migration Guide · openai/openai-python · Discussion #742 · GitHub",
+            "url": "https://github.com/openai/openai-python/discussions/742",
+            "domain": "github.com"
+          },
+          {
+            "n": 2,
+            "title": "Migrate OpenAI Python SDK from v0 to v1 · Versyka",
+            "url": "https://www.versyka.com/guides/openai-python-v0-to-v1",
+            "domain": "versyka.com"
+          },
+          {
+            "n": 3,
+            "title": "How to migrate to OpenAI Python v1.x - Azure OpenAI in Azure AI Foundry Models | Microsoft Learn",
+            "url": "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/migration",
+            "domain": "learn.microsoft.com"
+          },
+          {
+            "n": 4,
+            "title": "Openai Python",
+            "url": "https://raw.githubusercontent.com/openai/openai-python/v1.30.5/README.md",
+            "domain": "raw.githubusercontent.com"
+          },
+          {
+            "n": 5,
+            "title": "openai python 0.x 升级 1.x 怎么改？旧写法与新客户端对照",
+            "url": "https://biegao.ai/openai-python-sdk-upgrade-0x-to-1x-migration",
+            "domain": "biegao.ai"
+          },
+          {
+            "n": 6,
+            "title": "openai-python/README.md at v1.3.9 · openai/openai-python · GitHub",
+            "url": "https://github.com/openai/openai-python/blob/v1.3.9/README.md",
+            "domain": "github.com"
+          }
+        ],
+        "actions": 1,
+        "totalPagesAnalyzed": 6,
+        "executedQueries": [
+          "openai python SDK 1.x chat completion",
+          "openai python SDK 1.x deprecated create method",
+          "openai python SDK 1.x changelog",
+          "openai python SDK 1.x migration guide",
+          "openai python SDK 1.x API changes"
+        ],
+        "timing": {
+          "firstEventMs": 330,
+          "completeMs": 8256,
+          "events": {
+            "task:trace_context": 330,
+            "start": 330,
+            "planning:start": 330,
+            "planning:end": 1375,
+            "iteration:start": 1375,
+            "searching:start": 1378,
+            "searching:end": 2000,
+            "iteration:end": 2000,
+            "writing:start": 2000,
+            "writing:end": 8245,
+            "complete": 8256
+          }
+        }
+      },
+      "auto": {
+        "verdictOk": true,
+        "patternsOk": true,
+        "missing": [],
+        "officialSources": 2
+      }
+    },
+    {
+      "id": "q17-node-randomuuid",
+      "kind": "signature",
+      "question": "What is the signature of crypto.randomUUID in Node.js and which options does it accept?",
+      "key": "crypto.randomUUID([options]); options.disableEntropyCache (boolean). Added v15.6.0, v14.17.0.",
+      "result": {
+        "ok": true,
+        "answer": "The `crypto.randomUUID()` function in Node.js has the signature `crypto.randomUUID([options])` and returns a **string** representing a random [RFC 4122](https://rfc-editor.org/rfc/rfc4122.txt) version 4 UUID. It was added in Node.js **v15.6.0** and **v14.17.0**. It accepts an optional `options` object, which currently supports one property: `disableEntropyCache`. This property is a **boolean** type, and when set to `true`, it bypasses the default performance optimization where Node.js caches enough random data to generate up to **128** UUIDs. Its default value is `false` [1][2]. There are no indications of deprecation for this function.",
+        "verdict": null,
+        "sources": [
+          {
+            "n": 1,
+            "title": "Crypto | Node.js v26.14.0 Documentation",
+            "url": "https://nodejs.org/api//crypto.html",
+            "domain": "nodejs.org"
+          },
+          {
+            "n": 2,
+            "title": "Crypto | Node.js v26.15.1 Documentation",
+            "url": "http://nodejs.org/dist/latest/docs/api/crypto.html",
+            "domain": "nodejs.org"
+          }
+        ],
+        "actions": 1,
+        "totalPagesAnalyzed": 2,
+        "executedQueries": [
+          "Node.js crypto randomUUID signature 2026",
+          "Node.js crypto randomUUID options",
+          "Node.js crypto randomUUID documentation",
+          "Node.js crypto randomUUID parameters",
+          "Node.js crypto randomUUID API reference"
+        ],
+        "timing": {
+          "firstEventMs": 214,
+          "completeMs": 6233,
+          "events": {
+            "task:trace_context": 214,
+            "start": 223,
+            "planning:start": 223,
+            "planning:end": 1049,
+            "iteration:start": 1049,
+            "searching:start": 1049,
+            "searching:end": 2687,
+            "iteration:end": 2687,
+            "writing:start": 2687,
+            "writing:end": 6233,
+            "complete": 6233
+          }
+        }
+      },
+      "auto": {
+        "verdictOk": null,
+        "patternsOk": true,
+        "missing": [],
+        "officialSources": 2
+      }
+    },
+    {
+      "id": "q18-js-tosorted",
+      "kind": "review",
+      "question": "A code review comment says Array.prototype.toSorted() sorts the array in place and mutates it. Is that correct?",
+      "key": "Incorrect: toSorted returns a new sorted array and leaves the original unchanged.",
+      "result": {
+        "ok": true,
+        "answer": "VERDICT: no.\nThe code review comment is incorrect; `Array.prototype.toSorted()` does *not* sort the array in place or mutate it. Instead, `Array.prototype.toSorted(compareFn)` returns a **new array** with the elements sorted, leaving the original array untouched [1][2][3][4]. This behavior is explicitly defined in the ECMAScript 2023 Language Specification, which states that the method creates a new array (`A`) and populates it with the sorted elements before returning `A` [5]. `toSorted()` was introduced in **ES2023** and became widely available across browsers since **July 2023** [1][4]. Its mutating counterpart, `Array.prototype.sort()`, is the method that sorts an array in place [2].",
+        "verdict": "no",
+        "sources": [
+          {
+            "n": 1,
+            "title": "Array.prototype.toSorted() - JavaScript - MDN Web Docs",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/toSorted",
+            "domain": "developer.mozilla.org"
+          },
+          {
+            "n": 2,
+            "title": "Array .toSorted() Method | JavaScript – RealJS",
+            "url": "https://realjs.com/ref/javascript/built-in-objects/array/tosorted",
+            "domain": "realjs.com"
+          },
+          {
+            "n": 3,
+            "title": "JavaScript | Arrays | .toSorted() | Codecademy",
+            "url": "https://www.codecademy.com/resources/docs/javascript/arrays/toSorted",
+            "domain": "codecademy.com"
+          },
+          {
+            "n": 4,
+            "title": "JavaScript toSorted method - sort an array without mutation",
+            "url": "https://zetcode.com/js-array/tosorted",
+            "domain": "zetcode.com"
+          },
+          {
+            "n": 5,
+            "title": "ECMAScript® 2023 Language Specification",
+            "url": "https://tc39.es/ecma262/2023/multipage/indexed-collections.html",
+            "domain": "tc39.es"
+          }
+        ],
+        "actions": 1,
+        "totalPagesAnalyzed": 5,
+        "executedQueries": [
+          "Array.prototype.toSorted() mutation",
+          "Array.prototype.toSorted() in place",
+          "Array.prototype.toSorted() documentation 2026",
+          "Array.prototype.toSorted() ECMAScript 2023",
+          "Array.prototype.toSorted() behavior"
+        ],
+        "timing": {
+          "firstEventMs": 194,
+          "completeMs": 7782,
+          "events": {
+            "task:trace_context": 194,
+            "start": 204,
+            "planning:start": 205,
+            "planning:end": 1157,
+            "iteration:start": 1157,
+            "searching:start": 1157,
+            "searching:end": 2229,
+            "iteration:end": 2229,
+            "writing:start": 2229,
+            "writing:end": 7776,
+            "complete": 7782
+          }
+        }
+      },
+      "auto": {
+        "verdictOk": true,
+        "patternsOk": true,
+        "missing": [],
+        "officialSources": 1
+      }
+    },
+    {
+      "id": "q19-node-structuredclone",
+      "kind": "review",
+      "question": "A code review comment says structuredClone is not available as a global in Node.js 18. Is that correct?",
+      "key": "Incorrect: structuredClone is a global since Node.js 17.0.0, so Node 18 has it.",
+      "result": {
+        "ok": true,
+        "answer": "VERDICT: no.\nThe code review comment is incorrect; **`structuredClone`** is available as a host-provided global in standard Node.js 18 environments. While it is not an intrinsic ECMAScript language global, it is generally exposed in Node.js [1]. Specific, isolated Node.js environments, such as **`vm.createContext({})`** sandboxes or legacy custom test environments, may require **`structuredClone`** to be explicitly injected if they do not expose host globals [1]. The feature was not listed as new in Node.js **26** when compared to Node.js **24**, suggesting its availability in earlier versions like **18** [2]. The primary API signature is **`structuredClone(value)`**, and it supports an optional **`{ transfer: [arrayBuffer] }`** object for transferring ownership of **`ArrayBuffer`** or **`MessagePort`** instances [1]. The provided sources do not indicate that **`structuredClone`** is deprecated.",
+        "verdict": "no",
+        "sources": [
+          {
+            "n": 1,
+            "title": "JavaScript | Modern Web Guidance - Chrome for Developers",
+            "url": "https://developer.chrome.com/docs/modern-web-guidance/guides/js/js",
+            "domain": "developer.chrome.com"
+          },
+          {
+            "n": 2,
+            "title": "Node.js 26 is LTS: what's new since Node.js 24 and how to upgrade",
+            "url": "https://ciunkos.com/node-js-26-lts-whats-new-and-how-to-upgrade",
+            "domain": "ciunkos.com"
+          }
+        ],
+        "actions": 1,
+        "totalPagesAnalyzed": 2,
+        "executedQueries": [
+          "Node.js 18 structuredClone global availability",
+          "Node.js 18 structuredClone documentation",
+          "Node.js 18 release notes structuredClone",
+          "structuredClone global Node.js versions",
+          "Node.js global API changes 2026"
+        ],
+        "timing": {
+          "firstEventMs": 194,
+          "completeMs": 11391,
+          "events": {
+            "task:trace_context": 194,
+            "start": 197,
+            "planning:start": 197,
+            "planning:end": 1196,
+            "iteration:start": 1196,
+            "searching:start": 1196,
+            "searching:end": 2169,
+            "iteration:end": 2171,
+            "writing:start": 2173,
+            "writing:end": 11390,
+            "complete": 11391
+          }
+        }
+      },
+      "auto": {
+        "verdictOk": true,
+        "patternsOk": false,
+        "missing": [
+          "/17/"
+        ],
+        "officialSources": 0
+      }
+    },
+    {
+      "id": "q20-pydantic-dict",
+      "kind": "deprecation",
+      "question": "Is BaseModel.dict() deprecated in Pydantic v2, and what replaces it?",
+      "key": "Yes: deprecated in v2; use model_dump().",
+      "result": {
+        "ok": true,
+        "answer": "VERDICT: yes, `BaseModel.dict()` is deprecated in Pydantic v2. It was deprecated in Pydantic **V2.0** and is slated for removal in V3.0 [1]. The method that replaces it for converting a model to a dictionary is `BaseModel.model_dump()` [2][3][1]. The current signature for `model_dump()` is `model_dump(*, include: IncEx | None = None, exclude: IncEx | None = None, by_alias: bool = False, exclude_unset: bool = False, exclude_defaults: bool = False, exclude_none: bool = False, mode: Literal['python', 'json'] = 'python', **kwargs) -> dict[str][Any]` [2][3]. This method provides similar functionality to the deprecated `dict()`, allowing control over included or excluded fields, aliasing, and handling of unset, default, or None values. It also introduces a `mode` argument to specify whether the output should be Python-compatible (default) or JSON-compatible [2]. For direct JSON string output, `model_dump_json()` should be used instead [3].",
+        "verdict": "yes",
+        "sources": [
+          {
+            "n": 1,
+            "title": "dict method is deprecated, use model_dump: Pydantic 2 rename",
+            "url": "https://www.maazzindani.com/fix/pydantic-dict-method-is-deprecated-use-model-dump",
+            "domain": "maazzindani.com"
+          },
+          {
+            "n": 2,
+            "title": "Serialization | Pydantic Docs",
+            "url": "https://pydantic.dev/docs/validation/latest/concepts/serialization",
+            "domain": "pydantic.dev"
+          },
+          {
+            "n": 3,
+            "title": "Serialization | Pydantic Docs",
+            "url": "https://docs.pydantic.dev/docs/validation/latest/concepts/serialization",
+            "domain": "docs.pydantic.dev"
+          }
+        ],
+        "actions": 1,
+        "totalPagesAnalyzed": 3,
+        "executedQueries": [
+          "Pydantic v2 BaseModel dict deprecated",
+          "Pydantic v2 dict replacement",
+          "Pydantic v2 model dump method",
+          "Pydantic v2 migration guide dict",
+          "Pydantic v2 BaseModel export method"
+        ],
+        "timing": {
+          "firstEventMs": 234,
+          "completeMs": 7357,
+          "events": {
+            "task:trace_context": 234,
+            "start": 239,
+            "planning:start": 239,
+            "planning:end": 1231,
+            "iteration:start": 1231,
+            "searching:start": 1231,
+            "searching:end": 1965,
+            "iteration:end": 1965,
+            "writing:start": 1965,
+            "writing:end": 7357,
+            "complete": 7357
+          }
+        }
+      },
+      "auto": {
+        "verdictOk": true,
+        "patternsOk": true,
+        "missing": [],
+        "officialSources": 2
+      }
+    }
+  ]
+}
