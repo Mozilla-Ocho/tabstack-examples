@@ -1,49 +1,81 @@
 # Cited answer box for a web page
 
-A search box on a web page that answers a question with a short report and numbered citations that link to their sources. A small Node server calls `/research`, relays its progress events to the browser over server-sent events, and sends the finished answer. The page turns each `[n]` marker into a link to the cited page and lists the sources under the answer.
+A search box on a web page that answers a question with a short report and numbered citations that link to their sources. A small Node server calls `/research`, relays its progress events to the browser over server-sent events, and sends the finished answer. The page turns each `[n]` marker into a link and lists the sources under the answer. Built for product teams adding an "ask" box to a site, app or internal tool.
 
 No framework and no build step: one server file, one function that calls Tabstack, one HTML page.
 
-## Tabstack calls
+Docs page: [Add cited answers above your search results](https://docs.tabstack.ai/use-cases/answer-box)
 
-| Call | Returns |
-|---|---|
-| `client.agent.research({ query, mode: "fast" }).withResponse()` | A stream of progress events (`planning:start`, `searching:end`, `writing:start` and others), then `complete` with `report`, `metadata.citedPages` and `usage.actions` |
+## When to use this
 
-The server forwards each progress event's `message` to the browser as it arrives, then sends the answer as one event when `complete` arrives. `[n]` in the report maps to `citedPages[n-1]`. A marker that matches no cited page is shown in red, not linked. The server aborts a stream that sends no event for 90 seconds.
+Tabstack's `/research` plans queries, searches, reads pages and writes a report with `[n]` citation markers, all in one call, and streams progress events while it works. This example shows those events in the UI so the reader sees progress during the 6 to 11 seconds a fast answer takes.
 
-Code: [src/answer.mjs](src/answer.mjs) (the research call, timings, marker resolution), [src/server.mjs](src/server.mjs) (the SSE relay), [public/index.html](public/index.html) (the page), [src/bench.mjs](src/bench.mjs) (5 questions through the running server).
+The report arrives in one piece at the end: the writing phase sends no partial text, so show a progress state instead of streaming tokens. `/research` answers from the open web. To answer only from your own site, read your pages with `/extract/markdown` and answer with your own model. The server has no rate limit, cache or auth, and every question spends credits, so add those before you expose it.
 
 ## Prerequisites
 
 - Node.js 20 or later
-- A Tabstack API key in `TABSTACK_API_KEY`
+- A Tabstack API key ([console](https://console.tabstack.ai))
 
-## Run it
+## Setup
 
 ```bash
+git clone https://github.com/Mozilla-Ocho/tabstack-examples.git
+cd tabstack-examples/cited-answer-box
 npm install
 export TABSTACK_API_KEY=your-key
+```
+
+## Run
+
+```bash
 npm start          # then open http://localhost:3006
 ```
 
-Each question is one fast research call: 250 credits per action, usually one action, at the [pricing page](https://docs.tabstack.ai/pricing) rates. Set `PORT` to change the port.
-
-To check it end to end without a browser:
-
-```bash
-npm run bench      # starts the server on :3106, asks 5 questions, writes results/bench.md and results/bench.json
-```
-
-The relay can also be read with curl:
+Set `PORT` to change the port. To read the relay without a browser, in a second terminal:
 
 ```bash
 curl -N "http://localhost:3006/api/ask?q=How%20do%20I%20create%20a%20Python%20virtual%20environment%20with%20uv%3F"
 ```
 
+To check it end to end with 5 questions (1,250 credits):
+
+```bash
+npm run bench      # starts its own server on :3106, writes results/bench.md and results/bench.json
+```
+
 ## Expected output
 
-`npm run bench`, from a live run ([sample-output/bench.md](sample-output/bench.md), trace ids removed):
+The `curl` command above, from a live run (progress events trimmed with `...`, answer cut):
+
+```text
+event: trace
+data: {"traceId":"a35c3502a5cb5be2e06feaf7c7fcf004","t":240}
+
+event: progress
+data: {"event":"planning:end","message":"Planning complete: 6 queries","t":1081}
+...
+event: progress
+data: {"event":"searching:end","message":"Found 4 URLs","t":1629}
+...
+event: progress
+data: {"event":"writing:start","message":"Writing report","t":1629}
+
+event: progress
+data: {"event":"writing:end","message":"Report draft complete","t":8071}
+
+event: answer
+data: {"query":"How do I create a Python virtual environment with uv?","traceId":"a35c3502a5cb5be2e06feaf7c7fcf004","timing":{"openMs":240,"firstEventMs":240,...,"answerMs":8074},"report":"To create a Python virtual environment using `uv`, ... [1] ..."
+```
+
+The server logs one line per question:
+
+```text
+answer box on http://localhost:3006
+2026-12-29T21:20:47.202Z ok 8074ms 4 cited trace=a35c3502a5cb5be2e06feaf7c7fcf004 q="How do I create a Python virtual environment with uv?"
+```
+
+`npm run bench`, from an earlier live run ([sample-output/bench.md](sample-output/bench.md), trace ids removed):
 
 | # | Kind | Question | First event (s) | Answer (s) | Cited pages | Unresolved markers |
 |---|---|---|---|---|---|---|
@@ -57,37 +89,46 @@ curl -N "http://localhost:3006/api/ask?q=How%20do%20I%20create%20a%20Python%20vi
 Completed 5/5. Median first event 0.2 s, median answer 7.5 s (min 6.5, max 10.5). Median cited pages 6. Actions billed 5.
 ```
 
-The relay as the browser receives it ([sample-output/sse-relay.txt](sample-output/sse-relay.txt)):
+Answers follow the language of the question when asked, as the Korean question shows.
 
-```text
-event: progress
-data: {"event":"planning:end","message":"Planning complete: 6 queries","t":1029}
+## Cost per run
 
-event: progress
-data: {"event":"searching:end","message":"Found 9 URLs","t":1763}
+| Call | Per question | Credits |
+|---|---|---|
+| `/research`, fast mode | 1 action in every run above | 250 |
 
-event: progress
-data: {"event":"writing:start","message":"Writing report","t":1765}
+`npm run bench` asks 5 questions: 1,250 credits. At the [pricing page](https://docs.tabstack.ai/pricing) rates.
 
-event: progress
-data: {"event":"writing:end","message":"Report draft complete","t":9994}
+## How it works
 
-event: answer
-data: {"query":"How do I create a Python virtual environment with uv?", ...}
-```
+1. The browser opens `GET /api/ask?q=...` as an `EventSource`.
+2. The server calls `client.agent.research({ query, mode: "fast" }).withResponse()` and forwards each progress event's `message` (`planning:end`, `searching:end`, `writing:start` and others) as it arrives.
+3. On `complete`, it sends one `answer` event with `report`, `metadata.citedPages` and `usage.actions`.
+4. The page maps `[n]` in the report to `citedPages[n-1]`. A marker that matches no cited page is shown in red, not linked.
+5. The server aborts a stream that sends no event for 90 seconds.
 
-## What this does and does not cover
+Code: [src/answer.mjs](src/answer.mjs) (the research call, timings, marker resolution), [src/server.mjs](src/server.mjs) (the SSE relay), [public/index.html](public/index.html) (the page), [src/bench.mjs](src/bench.mjs) (the 5-question check).
 
-- It covers a cited answer on a page, with progress shown while research runs, and the marker-to-link rule.
-- The report arrives in one piece in the `complete` event. Fast mode took 6 to 11 seconds in the run above, and the writing phase sends no events, so show a progress state instead of streaming text.
-- Answers follow the language of the question when asked, as the Korean question above shows.
-- The server has no rate limit, cache or auth. Put those in front of it before you expose it, since every question spends credits.
-- The page renders a small subset of markdown. Use a real markdown renderer and sanitizer for production.
-- `/research` answers from the open web. To answer only from your own site, read your pages with `/extract/markdown` and answer with your own model.
+## Change it for your data
+
+- **Question scope:** add context to the query in `src/answer.mjs`, such as a product name or "answer for developers".
+- **Research mode:** `mode: "balanced"` reads more pages and takes minutes, which does not suit a search box.
+- **Rendering:** the page renders a small subset of markdown. Use a real markdown renderer and sanitizer in production.
+- **Production:** add auth, a rate limit and a cache in front of `/api/ask`.
+
+## Troubleshooting
+
+| Message | Cause | Fix |
+|---|---|---|
+| `TabstackError: The TABSTACK_API_KEY environment variable is missing or empty` on `npm start` | The key is not set in this shell | `export TABSTACK_API_KEY=your-key`, then start again |
+| `event: failed` with `"message":"401 Unauthorized - Invalid token\n"`; server log `failed 401 Unauthorized - Invalid token` | The key is wrong or revoked | Copy the key again from the console and restart the server |
+| `q must be 1 to 10,000 characters` | The `q` parameter is empty or too long | Send a question of 1 to 10,000 characters |
+| `Error: listen EADDRINUSE: address already in use :::3006` | Port 3006 is in use | `PORT=3007 npm start` |
 
 ## Docs
 
+- [Add cited answers above your search results](https://docs.tabstack.ai/use-cases/answer-box)
 - [Research guide](https://docs.tabstack.ai/guides/research)
+- [Research streaming](https://docs.tabstack.ai/guides/research-streaming)
 - [Streaming patterns](https://docs.tabstack.ai/guides/streaming-patterns)
-- [Search vs research](https://docs.tabstack.ai/guides/search-vs-research)
-- [Effort levels and research modes](https://docs.tabstack.ai/guides/effort-levels)
+- [Research modes](https://docs.tabstack.ai/guides/research-modes)
