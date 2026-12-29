@@ -95,6 +95,27 @@ Model time depends on your hardware; the tool times are Tabstack's. Full files f
 | `/extract/markdown`, pasted link, first call | one page | 0.28 s | 0.58 s | 10 |
 | `/extract/markdown`, same link again (cache hit) | one page | 0.13 s | 0.36 s | 10 |
 
+## Python
+
+`python/` holds the three files from the docs pages in Python. They are shorter than the TypeScript example: no scripted checks and no benchmark.
+
+- `ground.py`: `web_research` and `read_url` tools in a loop on Ollama's native `/api/chat`. Explained on [Give a model you run web search and read tools](https://docs.tabstack.ai/getting-started/ground-your-model).
+- `web_tools_openai.py`: the same tools on an OpenAI-compatible `/chat/completions` endpoint, Ollama's `/v1` by default (`OPENAI_BASE_URL`, `MODEL`). Explained on [Give a model web tools](https://docs.tabstack.ai/guides/tool-calling).
+- `openwebui_adapter.py`: Open WebUI's External web search and web loader, on the standard library's HTTP server. It refuses to start without `ADAPTER_KEY`. Explained on [Open WebUI](https://docs.tabstack.ai/integrations/open-webui).
+
+It needs Python 3.9 or later and the Tabstack Python SDK:
+
+```bash
+cd tabstack-examples/research-tool-for-local-models
+pip install tabstack
+export TABSTACK_API_KEY=your-key
+python python/ground.py "What is the latest Node.js LTS release?"
+python python/web_tools_openai.py "Summarize https://example.com in one sentence."
+ADAPTER_KEY=choose-a-long-random-string python python/openwebui_adapter.py   # on :8788
+```
+
+`ground.py` and `web_tools_openai.py` need Ollama running with `qwen3:8b` pulled (`ollama pull qwen3:8b`); set `OLLAMA_MODEL` or `MODEL` for another model with tool calling. In live runs a research turn cost 250 credits, a link 10, and a question with no tool call nothing.
+
 ## Cost per run
 
 | Command | Calls | Credits |
