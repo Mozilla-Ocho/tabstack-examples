@@ -68,6 +68,21 @@ From a brief ([sample-output/brief-fast.md](sample-output/brief-fast.md), trace 
 
 In the live run above, 7 of 10 cited sources were on official domains, and the proceeding number came back as `2022-CFPB-001` (the PDF says `2022-CFPB-0011`). That is why the brief keeps the PDF text next to the extracted fields.
 
+## Python
+
+`python/screen.py` is the screen script from the docs page in Python: a cited adverse-media screen, the enforcement order PDF read into fields, the penalty checked against the PDF text, and Tabstack's checksum compared with the script's own download. The code is explained on [Run a due diligence check on a company](https://docs.tabstack.ai/use-cases/due-diligence).
+
+It needs Python 3.9 or later and the Tabstack Python SDK:
+
+```bash
+cd tabstack-examples/due-diligence-brief
+pip install tabstack
+export TABSTACK_API_KEY=your-key
+python python/screen.py
+```
+
+A live run cost 310 credits. The tariff PDF, the markdown brief and the 12 checks are TypeScript only.
+
 ## Cost per run
 
 | Call | Count | Credits |
