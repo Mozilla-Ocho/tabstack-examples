@@ -1,0 +1,173 @@
+{
+  "runId": "2026-12-29T20-25-23Z",
+  "targets": [
+    {
+      "id": "sweetgreen-menu",
+      "url": "https://www.sweetgreen.com/menu",
+      "effort": "standard",
+      "ms": 1341,
+      "provenance": {},
+      "status": "unchanged-md",
+      "items": null,
+      "mdSame": true,
+      "mdMs": 1341,
+      "previousRun": "2026-12-29T20-13-28Z",
+      "note": "markdown hash unchanged; extract.json skipped"
+    },
+    {
+      "id": "github-pricing",
+      "url": "https://github.com/pricing",
+      "effort": "standard",
+      "ms": 1274,
+      "provenance": {},
+      "status": "unchanged-md",
+      "items": null,
+      "mdSame": true,
+      "mdMs": 1274,
+      "previousRun": "2026-12-29T20-13-28Z",
+      "note": "markdown hash unchanged; extract.json skipped"
+    },
+    {
+      "id": "vercel-pricing",
+      "url": "https://vercel.com/pricing",
+      "effort": "standard",
+      "ms": 1770,
+      "provenance": {},
+      "status": "unchanged-md",
+      "items": null,
+      "mdSame": true,
+      "mdMs": 1770,
+      "previousRun": "2026-12-29T20-13-28Z",
+      "note": "markdown hash unchanged; extract.json skipped"
+    },
+    {
+      "id": "portland-council-meetings",
+      "url": "https://www.portland.gov/council/agenda",
+      "effort": "standard",
+      "ms": 628,
+      "provenance": {},
+      "status": "unchanged-md",
+      "items": null,
+      "mdSame": true,
+      "mdMs": 628,
+      "previousRun": "2026-12-29T20-13-28Z",
+      "note": "markdown hash unchanged; extract.json skipped"
+    },
+    {
+      "id": "nist-csrc-news",
+      "url": "https://csrc.nist.gov/news",
+      "effort": "standard",
+      "ms": 1417,
+      "provenance": {},
+      "status": "unchanged-md",
+      "items": null,
+      "mdSame": true,
+      "mdMs": 1417,
+      "previousRun": "2026-12-29T20-13-28Z",
+      "note": "markdown hash unchanged; extract.json skipped"
+    },
+    {
+      "id": "hn-front",
+      "url": "https://news.ycombinator.com/",
+      "effort": "standard",
+      "ms": 4993,
+      "provenance": {
+        "finalUrl": "https://news.ycombinator.com/",
+        "originStatus": 200,
+        "retrievedAt": "2026-12-29T20:25:25Z",
+        "checksum": "sha256:3cd2fe25db488fa627962b4220d05435493dc79d434cf308befaf7ac4e7834e8",
+        "cache": "bypass"
+      },
+      "mdSame": false,
+      "mdMs": 682,
+      "status": "good",
+      "items": 30,
+      "previousRun": "2026-12-29T20-14-58Z",
+      "itemCountPrev": 30,
+      "sameChecksum": false,
+      "shape": {
+        "pathsSame": true,
+        "typesSame": true,
+        "pathsAdded": [],
+        "pathsRemoved": [],
+        "typesAdded": [],
+        "typesRemoved": []
+      },
+      "diff": {
+        "added": [
+          {
+            "date": null,
+            "price_usd": null,
+            "title": "A 26-year-old glibc bug that gives you root without a password",
+            "url": "https://wakefield.co/research/glibc-local-privilege-escalation"
+          },
+          {
+            "date": null,
+            "price_usd": null,
+            "title": "Unbricking a Fiio Echo Mini",
+            "url": "https://anarc.at/blog/2026-12-26-fiio-unbrick/"
+          }
+        ],
+        "removed": [
+          {
+            "date": null,
+            "price_usd": null,
+            "title": "ReBIOS: Get legacy BIOS back on UEFI-only systems",
+            "url": "https://github.com/ReBIOS-Project/ReBIOS"
+          },
+          {
+            "date": null,
+            "price_usd": null,
+            "title": "Be careful, you cannot trust vibe coded projects even if they are open source",
+            "url": "https://unixdigest.com/articles/be-careful-you-cannot-trust-vibe-coded-projects-even-if-they-are-open-source.html"
+          },
+          {
+            "date": null,
+            "price_usd": null,
+            "title": "Building a C++ Build System with C++ Modules Support",
+            "url": "https://ozgurakkurt.com/blog/cpp-build-system/"
+          }
+        ],
+        "changed": [
+          {
+            "key": "https://arxiv.org/abs/2609.16720",
+            "field": "title",
+            "from": "Discovery of radio emission from the exoplanet β Pictoris b",
+            "to": "Discovery of radio emission from the exoplanet ̓ Pictoris b"
+          }
+        ],
+        "unchanged": 26
+      }
+    },
+    {
+      "id": "federalregister-epa",
+      "url": "https://www.federalregister.gov/agencies/environmental-protection-agency",
+      "effort": "standard",
+      "ms": 1824,
+      "provenance": {
+        "finalUrl": "https://unblock.federalregister.gov",
+        "originStatus": 200,
+        "retrievedAt": "2026-12-29T20:25:27Z",
+        "checksum": "sha256:de8282320e609e0b5418ffb37c16de11879e8b84b91cf1dd8a31b82be599a190",
+        "cache": "bypass"
+      },
+      "mdMs": 1961,
+      "status": "offsite",
+      "items": 2,
+      "note": "served from https://unblock.federalregister.gov; snapshot kept, no diff"
+    },
+    {
+      "id": "books-control",
+      "url": "https://books.toscrape.com/",
+      "effort": "standard",
+      "ms": 768,
+      "provenance": {},
+      "status": "unchanged-md",
+      "items": null,
+      "mdSame": true,
+      "mdMs": 768,
+      "previousRun": "2026-12-29T20-13-28Z",
+      "note": "markdown hash unchanged; extract.json skipped"
+    }
+  ]
+}

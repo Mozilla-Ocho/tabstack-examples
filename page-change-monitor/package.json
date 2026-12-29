@@ -1,0 +1,23 @@
+{
+  "name": "tabstack-example-page-change-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Re-read a set of pages on a schedule with Tabstack /extract/json (nocache), keep snapshots, and emit a JSON diff of what changed.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "tsx src/run.ts",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@tabstack/sdk": "^2.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2"
+  }
+}

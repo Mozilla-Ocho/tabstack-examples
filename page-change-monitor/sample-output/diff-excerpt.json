@@ -1,0 +1,54 @@
+{
+  "runId": "2026-12-29T20-25-23Z",
+  "changes": [
+    {
+      "id": "hn-front",
+      "url": "https://news.ycombinator.com/",
+      "retrievedAt": "2026-12-29T20:25:25Z",
+      "previousRun": "2026-12-29T20-14-58Z",
+      "sameChecksum": false,
+      "added": [
+        {
+          "date": null,
+          "price_usd": null,
+          "title": "A 26-year-old glibc bug that gives you root without a password",
+          "url": "https://wakefield.co/research/glibc-local-privilege-escalation"
+        },
+        {
+          "date": null,
+          "price_usd": null,
+          "title": "Unbricking a Fiio Echo Mini",
+          "url": "https://anarc.at/blog/2026-12-26-fiio-unbrick/"
+        }
+      ],
+      "removed": [
+        {
+          "date": null,
+          "price_usd": null,
+          "title": "ReBIOS: Get legacy BIOS back on UEFI-only systems",
+          "url": "https://github.com/ReBIOS-Project/ReBIOS"
+        },
+        {
+          "date": null,
+          "price_usd": null,
+          "title": "Be careful, you cannot trust vibe coded projects even if they are open source",
+          "url": "https://unixdigest.com/articles/be-careful-you-cannot-trust-vibe-coded-projects-even-if-they-are-open-source.html"
+        },
+        {
+          "date": null,
+          "price_usd": null,
+          "title": "Building a C++ Build System with C++ Modules Support",
+          "url": "https://ozgurakkurt.com/blog/cpp-build-system/"
+        }
+      ],
+      "changed": [
+        {
+          "key": "https://arxiv.org/abs/2609.16720",
+          "field": "title",
+          "from": "Discovery of radio emission from the exoplanet β Pictoris b",
+          "to": "Discovery of radio emission from the exoplanet ̓ Pictoris b"
+        }
+      ]
+    }
+  ]
+}
