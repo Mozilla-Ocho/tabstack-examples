@@ -1,0 +1,219 @@
+{
+  "domain": "mozilla.ai",
+  "enriched_at": "2026-12-29T20:11:26.989Z",
+  "facts": {
+    "name": {
+      "value": "Mozilla.ai",
+      "sources": [
+        "https://www.mozilla.ai/"
+      ],
+      "method": "extract.json"
+    },
+    "description": {
+      "value": "Mozilla AI is building AI that is trustworthy, transparent, and controllable.",
+      "sources": [
+        "https://www.mozilla.ai/"
+      ],
+      "method": "extract.json"
+    },
+    "industry": {
+      "value": "AI for Workplace",
+      "sources": [
+        "https://www.mozilla.ai/"
+      ],
+      "method": "extract.json"
+    },
+    "categories": {
+      "value": [
+        "AI",
+        "Open Source",
+        "Workplace Automation"
+      ],
+      "sources": [
+        "https://www.mozilla.ai/"
+      ],
+      "method": "extract.json"
+    },
+    "headquarters": {
+      "value": "San Francisco CA, USA",
+      "sources": [
+        "https://www.mozilla.ai/"
+      ],
+      "method": "extract.json"
+    },
+    "products": {
+      "value": [
+        "Octonous",
+        "Otari",
+        "Choice-first Stack",
+        "any-llm",
+        "any-guardrail",
+        "mcpd",
+        "cq",
+        "llamafile",
+        "encoderfile",
+        "Blueprints"
+      ],
+      "sources": [
+        "https://www.mozilla.ai/"
+      ],
+      "method": "extract.json"
+    },
+    "ownership": {
+      "value": "private, wholly-owned by Mozilla Foundation (MZL.AI, PBC)",
+      "sources": [
+        "https://unitedstatesofamericasuperintelligence.com/companies/mozilla-ai"
+      ],
+      "method": "research"
+    },
+    "employees": {
+      "value": {
+        "text": "11–50",
+        "estimate": 11
+      },
+      "sources": [
+        "https://fsome.com/organization/mozilla-ai-24211",
+        "https://aidenix.com/company/mozilla-ai"
+      ],
+      "method": "research"
+    },
+    "total_funding": {
+      "value": {
+        "text": "$30,000,000 USD",
+        "usd": 30000000
+      },
+      "sources": [
+        "https://seedtable.com/companies/mozillaai",
+        "https://fsome.com/organization/mozilla-ai-24211",
+        "https://latent.space/wiki/companies/mozilla-ai"
+      ],
+      "method": "research"
+    },
+    "last_round": {
+      "value": {
+        "stage": "Seed / Founding investment commitment",
+        "amount_text": "$30,000,000 USD",
+        "amount_usd": 30000000,
+        "date": "2023-03-22",
+        "lead_investors": [
+          "Mozilla Foundation"
+        ]
+      },
+      "sources": [
+        "https://latent.space/wiki/companies/mozilla-ai",
+        "https://fsome.com/organization/mozilla-ai-24211",
+        "https://seedtable.com/companies/mozillaai"
+      ],
+      "method": "research"
+    },
+    "recent_news": [
+      {
+        "value": {
+          "date": "2026-12-09",
+          "headline": "Otari Subscriptions are now open to all"
+        },
+        "sources": [
+          "https://blog.mozilla.ai/octonous-making-ai-useful-for-everyday-work"
+        ],
+        "method": "research"
+      },
+      {
+        "value": {
+          "date": "2026-12-04",
+          "headline": "What Devs Wilding Hackathon taught us about Otari"
+        },
+        "sources": [
+          "https://blog.mozilla.ai/octonous-making-ai-useful-for-everyday-work"
+        ],
+        "method": "research"
+      },
+      {
+        "value": {
+          "date": "2026-11-12",
+          "headline": "How to plug an open-weight model into your coding agent"
+        },
+        "sources": [
+          "https://blog.mozilla.ai/octonous-making-ai-useful-for-everyday-work"
+        ],
+        "method": "research"
+      }
+    ],
+    "tech_signals": {
+      "value": {
+        "technologies_named": [],
+        "integrations_named": [],
+        "public_api": false,
+        "developer_docs_url": "https://www.mozilla.ai/docs",
+        "github_org": "https://github.com/mozilla-ai"
+      },
+      "sources": [
+        "https://www.mozilla.ai/"
+      ],
+      "method": "extract.json"
+    }
+  },
+  "crm_upsert": {
+    "domain": "mozilla.ai",
+    "name": "Mozilla.ai",
+    "description": "Mozilla AI is building AI that is trustworthy, transparent, and controllable.",
+    "industry": "AI for Workplace",
+    "city": "San Francisco CA, USA",
+    "numberofemployees": 11,
+    "total_funding_usd": 30000000,
+    "last_funding_stage": "Seed / Founding investment commitment",
+    "last_funding_amount_usd": 30000000,
+    "last_funding_date": "2023-03-22",
+    "ownership": "private, wholly-owned by Mozilla Foundation (MZL.AI, PBC)",
+    "latest_news_headline": "Otari Subscriptions are now open to all",
+    "latest_news_date": "2026-12-09",
+    "developer_docs_url": "https://www.mozilla.ai/docs",
+    "enrichment_sources": "https://www.mozilla.ai/ https://unitedstatesofamericasuperintelligence.com/companies/mozilla-ai https://fsome.com/organization/mozilla-ai-24211 https://aidenix.com/company/mozilla-ai https://seedtable.com/companies/mozillaai https://latent.space/wiki/companies/mozilla-ai https://blog.mozilla.ai/octonous-making-ai-useful-for-everyday-work"
+  },
+  "provenance": {
+    "homepage": {
+      "requested_url": "https://mozilla.ai",
+      "final_url": "https://www.mozilla.ai/",
+      "retrieved_at": "2026-12-29T20:11:08Z",
+      "cache": "miss"
+    },
+    "research": {
+      "attempts": 1,
+      "actions": 1,
+      "cited_pages": [
+        {
+          "n": 1,
+          "title": "Mozilla.ai: open-source tools, products & key facts | USASI",
+          "url": "https://unitedstatesofamericasuperintelligence.com/companies/mozilla-ai"
+        },
+        {
+          "n": 2,
+          "title": "Mozilla.ai: funding, investors and competitors | FSOME",
+          "url": "https://fsome.com/organization/mozilla-ai-24211"
+        },
+        {
+          "n": 3,
+          "title": "Mozilla.ai: employees, tech stack | Aidenix",
+          "url": "https://aidenix.com/company/mozilla-ai"
+        },
+        {
+          "n": 4,
+          "title": "Mozilla.ai — Funding, Investors & Team | Seedtable",
+          "url": "https://seedtable.com/companies/mozillaai"
+        },
+        {
+          "n": 5,
+          "title": "Mozilla.ai funding, metrics and connections — Latent Space",
+          "url": "https://latent.space/wiki/companies/mozilla-ai"
+        },
+        {
+          "n": 6,
+          "title": "Octonous: Making AI useful for everyday work",
+          "url": "https://blog.mozilla.ai/octonous-making-ai-useful-for-everyday-work"
+        }
+      ],
+      "report": "Ownership: private, wholly-owned by Mozilla Foundation (MZL.AI, PBC) [1][akta.pro]\nEmployees: 11–50 [2][3][akta.pro]\nTotal funding: $30,000,000 USD [4][2][5][akta.pro]\nLast round: Seed / Founding investment commitment | $30,000,000 USD | 2023-03-22 | Mozilla Foundation [5][2][4]\nNews 1: 2026-12-09 | Otari Subscriptions are now open to all [6]\nNews 2: 2026-12-04 | What Devs Wilding Hackathon taught us about Otari [6]\nNews 3: 2026-11-12 | How to plug an open-weight model into your coding agent [6]"
+    }
+  },
+  "dropped_unsourced": [],
+  "errors": []
+}
