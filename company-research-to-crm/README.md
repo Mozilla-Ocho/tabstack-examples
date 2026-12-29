@@ -80,6 +80,21 @@ Two facts from `out/thunderbird.net.json` in that run, one from each call:
 
 A full record with its `crm_upsert` object: [sample-output/mozilla.ai.json](sample-output/mozilla.ai.json).
 
+## Python
+
+`python/enrich.py` is the single-domain script from the docs page in Python: homepage facts sourced to the final URL Tabstack read, and research facts sourced to their cited pages. The code is explained on [Enrich a CRM record with company research](https://docs.tabstack.ai/use-cases/company-research).
+
+It needs Python 3.9 or later and the Tabstack Python SDK:
+
+```bash
+cd tabstack-examples/company-research-to-crm
+pip install tabstack
+export TABSTACK_API_KEY=your-key
+python python/enrich.py                # or: python python/enrich.py example.com
+```
+
+A live run for one domain cost 300 credits. The batch run and the CRM mapping are TypeScript only.
+
 ## Cost per run
 
 | Call | Per domain | Credits |
