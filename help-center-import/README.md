@@ -70,6 +70,21 @@ A PDF chunk with its page number ([sample-output/chunks-excerpt.jsonl](sample-ou
 }
 ```
 
+## Python
+
+`python/import_help_center.py` is the import from the docs page in Python: it reads the index and category pages, then the first 10 articles and the X3DH PDF, and writes `chunks.jsonl` in the folder you run it from. It is shorter than the TypeScript example and imports 10 articles, not every section. The code is explained on [Import a help center into your support agent](https://docs.tabstack.ai/use-cases/help-center-import).
+
+It needs Python 3.9 or later and the Tabstack Python SDK:
+
+```bash
+cd tabstack-examples/help-center-import
+pip install tabstack
+export TABSTACK_API_KEY=your-key
+python python/import_help_center.py
+```
+
+A live run made 17 markdown calls: 170 credits.
+
 ## Cost per run
 
 | Call | Count | Credits |
