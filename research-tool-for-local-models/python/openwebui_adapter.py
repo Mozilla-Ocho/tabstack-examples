@@ -81,10 +81,10 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(400, {"error": "request body is not a JSON object"})
             if self.path == "/search":
                 try:
-                    n = int(float(body.get("count")))
+                    count = float(body.get("count"))
                 except (TypeError, ValueError):
-                    n = 0
-                n = n if n > 0 else 5
+                    count = 0.0
+                n = int(count) if count.is_integer() and count > 0 else 5  # inf, nan and 2.5 fall back to 5
                 return self.send(200, search(str(body.get("query") or ""), n))
             if self.path == "/load":
                 urls = body.get("urls")
