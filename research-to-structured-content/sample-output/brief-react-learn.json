@@ -1,0 +1,173 @@
+{
+  "url": "https://react.dev/learn",
+  "generated_at": "2026-12-29T20:37:22.665Z",
+  "brief": {
+    "angle": "This article will argue that understanding the fundamental concepts of React, such as components, JSX, state, and props, is essential for efficiently building interactive user interfaces.",
+    "audience": "content marketers and developers who will read the new piece",
+    "faq": [
+      {
+        "answer": "A component is a piece of the UI (user interface) that has its own logic and appearance.",
+        "question": "What is a React component?"
+      },
+      {
+        "answer": "The markup syntax you’ve seen above is called JSX. It is optional, but most React projects use JSX for its convenience.",
+        "question": "What is JSX?"
+      },
+      {
+        "answer": "In React, you specify a CSS class with className.",
+        "question": "How do you specify a CSS class in React?"
+      },
+      {
+        "answer": "To make both MyButton components display the same count and update together, you need to move the state from the individual buttons “upwards” to the closest component containing all of them.",
+        "question": "How do you share data between components in React?"
+      }
+    ],
+    "key_points": [
+      {
+        "point": "React applications are built using components, which are self-contained parts of the user interface with their own logic and appearance.",
+        "supporting_quote": "React apps are made out of components. A component is a piece of the UI (user interface) that has its own logic and appearance."
+      },
+      {
+        "point": "JSX is a markup syntax used in React that allows you to write HTML-like code within JavaScript, but it has stricter rules than standard HTML.",
+        "supporting_quote": "The markup syntax you’ve seen above is called JSX. It is optional, but most React projects use JSX for its convenience."
+      },
+      {
+        "point": "Data can be displayed in React components by embedding JavaScript variables and expressions directly into JSX using curly braces.",
+        "supporting_quote": "JSX lets you put markup into JavaScript. Curly braces let you “escape back” into JavaScript so that you can embed some variable from your code and display it to the user."
+      },
+      {
+        "point": "React uses standard JavaScript techniques for conditional rendering and rendering lists of components.",
+        "supporting_quote": "In React, there is no special syntax for writing conditions. Instead, you’ll use the same techniques as you use when writing regular JavaScript code."
+      },
+      {
+        "point": "To make components interactive and allow them to remember and update information, React uses a feature called 'state', managed by the useState Hook.",
+        "supporting_quote": "Often, you’ll want your component to “remember” some information and display it."
+      },
+      {
+        "point": "Sharing data between multiple components is achieved by 'lifting state up' to their closest common parent component.",
+        "supporting_quote": "To make both MyButton components display the same count and update together, you need to move the state from the individual buttons “upwards” to the closest component containing all of them."
+      }
+    ],
+    "outline": [
+      {
+        "heading": "Introduction to React Fundamentals",
+        "summary": "An overview of what React is and the core concepts covered in this quick start guide."
+      },
+      {
+        "heading": "Building Blocks: Components and JSX",
+        "summary": "Explaining how to create and nest components, and the rules for writing markup using JSX."
+      },
+      {
+        "heading": "Styling and Displaying Data in React",
+        "summary": "How to add styles to React components and embed dynamic data using JavaScript expressions in JSX."
+      },
+      {
+        "heading": "Conditional Rendering and List Management",
+        "summary": "Techniques for rendering components conditionally and displaying dynamic lists using JavaScript's `if`, `?`, `&&`, and `map()` functions."
+      },
+      {
+        "heading": "Interactivity: Events and State Management",
+        "summary": "Understanding how to respond to user events and manage component-specific data using React's `useState` Hook."
+      },
+      {
+        "heading": "Sharing Data Between Components: Lifting State Up",
+        "summary": "A detailed explanation of how to share state across multiple components by moving it to a common parent, illustrating with an example of shared counters."
+      },
+      {
+        "heading": "Next Steps in Your React Journey",
+        "summary": "Guidance on what to explore next to deepen your React knowledge and practical application."
+      }
+    ],
+    "slide_plan": [
+      {
+        "bullets": [
+          "Introduction to core React concepts",
+          "Build interactive UIs with ease",
+          "What you'll learn today"
+        ],
+        "slide_title": "Welcome to React: Quick Start"
+      },
+      {
+        "bullets": [
+          "What is a React component?",
+          "Creating and nesting components",
+          "React components vs. HTML tags"
+        ],
+        "slide_title": "Components: The Building Blocks"
+      },
+      {
+        "bullets": [
+          "Understanding JSX syntax",
+          "Stricter than HTML: closing tags, single root element",
+          "Using JavaScript in JSX with curly braces"
+        ],
+        "slide_title": "JSX: Markup in JavaScript"
+      },
+      {
+        "bullets": [
+          "Responding to user events with handlers",
+          "Introducing component state with `useState`",
+          "How state triggers re-renders"
+        ],
+        "slide_title": "Interactivity: Events and State"
+      },
+      {
+        "bullets": [
+          "The problem: independent component states",
+          "The solution: moving state to a common parent",
+          "Passing data via props"
+        ],
+        "slide_title": "Sharing Data: Lifting State Up"
+      },
+      {
+        "bullets": [
+          "Adding CSS styles with `className`",
+          "Displaying variables and expressions",
+          "Conditional rendering and lists"
+        ],
+        "slide_title": "Styling and Dynamic Content"
+      },
+      {
+        "bullets": [
+          "You've covered the essentials!",
+          "Explore the Tic-Tac-Toe tutorial",
+          "Dive deeper into React's API reference"
+        ],
+        "slide_title": "Your Next Steps with React"
+      }
+    ],
+    "target_keyword": "React Quick Start",
+    "working_title": "React Quick Start Guide"
+  },
+  "checks": {
+    "schema_errors": [],
+    "quotes": [
+      {
+        "quote": "React apps are made out of components. A component is a piece of the UI (user interface) that has its own logic and appearance.",
+        "verbatim": true
+      },
+      {
+        "quote": "The markup syntax you’ve seen above is called JSX. It is optional, but most React projects use JSX for its convenience.",
+        "verbatim": true
+      },
+      {
+        "quote": "JSX lets you put markup into JavaScript. Curly braces let you “escape back” into JavaScript so that you can embed some variable from your code and display it to the user.",
+        "verbatim": true
+      },
+      {
+        "quote": "In React, there is no special syntax for writing conditions. Instead, you’ll use the same techniques as you use when writing regular JavaScript code.",
+        "verbatim": true
+      },
+      {
+        "quote": "Often, you’ll want your component to “remember” some information and display it.",
+        "verbatim": true
+      },
+      {
+        "quote": "To make both MyButton components display the same count and update together, you need to move the state from the individual buttons “upwards” to the closest component containing all of them.",
+        "verbatim": true
+      }
+    ],
+    "verbatim_rate": 1,
+    "page_markdown_chars": 26017
+  }
+}

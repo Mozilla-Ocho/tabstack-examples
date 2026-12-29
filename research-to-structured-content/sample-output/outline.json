@@ -1,0 +1,319 @@
+{
+  "topic": "How are content marketing teams measuring and improving their visibility in AI answer engines (answer engine optimization) in 2026?",
+  "mode": "fast",
+  "generated_at": "2026-12-29T20:37:37.285Z",
+  "research": {
+    "ms": 9900,
+    "usage_actions": 1,
+    "cited_pages": [
+      {
+        "n": 1,
+        "url": "https://graph.digital/guides/ai-visibility/measuring-success",
+        "title": "How to measure AI visibility: why, what, how often and where to start"
+      },
+      {
+        "n": 2,
+        "url": "https://promptlyfound.com/measurement/ai-visibility-metrics",
+        "title": "AI visibility metrics: what each one measures | Promptly Found"
+      },
+      {
+        "n": 3,
+        "url": "https://georgechrysochou.com/insights/how-to-measure-ai-search-visibility",
+        "title": "How to Measure AI Search Visibility: Metrics and Tools"
+      },
+      {
+        "n": 4,
+        "url": "https://blog.hubspot.com/marketing/answer-engine-optimization-best-practices",
+        "title": "Answer engine optimization best practices marketers can’t ignore in 2026"
+      },
+      {
+        "n": 5,
+        "url": "https://geogen.io/articles/how-to-create-content-for-both-search-and-ai",
+        "title": "Content for SEO and AI Search: An 8-Step Workflow | GeoGen"
+      },
+      {
+        "n": 6,
+        "url": "https://surfer.ai/blog/answer-engine-optimization",
+        "title": "Answer Engine Optimization (AEO): Your 2026 Guide and Strategy"
+      },
+      {
+        "n": 7,
+        "url": "https://surferseo.com/blog/answer-engine-optimization",
+        "title": "Answer Engine Optimization (AEO): Your 2026 Guide and Strategy"
+      },
+      {
+        "n": 8,
+        "url": "https://blog.hootsuite.com/how-to-optimize-for-ai-search",
+        "title": "How to optimize for AI search: A practical guide for marketing teams"
+      },
+      {
+        "n": 9,
+        "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide?hl=en&v=20261202",
+        "title": "Google's Guide to Optimizing for Generative AI Features on Google Search | Google Search Central | Documentation | Google for Developers"
+      }
+    ],
+    "report_chars": 1808,
+    "instructions_chars": 3598,
+    "notes_truncated": false,
+    "event_counts": {
+      "task:trace_context": 1,
+      "start": 1,
+      "planning:start": 1,
+      "planning:end": 1,
+      "iteration:start": 1,
+      "searching:start": 1,
+      "searching:end": 1,
+      "iteration:end": 1,
+      "writing:start": 1,
+      "writing:end": 1,
+      "complete": 1
+    }
+  },
+  "outline": {
+    "angle": "This article outlines a robust, repeatable methodology for content marketers to measure and improve their brand's visibility in AI answer engines.",
+    "audience": "Content marketers, marketing directors, and B2B leaders navigating AI-first search environments.",
+    "faq": [
+      {
+        "answer": "Share of voice reflects your brand's appearance share across competitors, but it can fluctuate if a competitor disappears, even if your own visibility remains constant. It is better to track each brand's mention rate individually.",
+        "question": "Is share of voice a good AI visibility metric?"
+      },
+      {
+        "answer": "AI citations indicate that a source was returned with the answer but do not necessarily reflect the extent to which it shaped the answer. A citation means your page is reachable by the engine, and the answer text confirms if your content's perspective was included.",
+        "question": "Do AI citations reflect how models choose their answers?"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Why measure your AI visibility now?",
+        "key_points": [
+          {
+            "claim": "In 2026, 94% of business buyers report using AI in their buying process.",
+            "source_ids": [
+              1
+            ],
+            "sources": [
+              "https://graph.digital/guides/ai-visibility/measuring-success"
+            ]
+          },
+          {
+            "claim": "Among companies cited in a 2026 study, just 8% accounted for half of all citations, indicating significant concentration among top performers.",
+            "source_ids": [
+              1
+            ],
+            "sources": [
+              "https://graph.digital/guides/ai-visibility/measuring-success"
+            ]
+          },
+          {
+            "claim": "AI-referred visits globally more than doubled between June 2025 and May 2026.",
+            "source_ids": [
+              1
+            ],
+            "sources": [
+              "https://graph.digital/guides/ai-visibility/measuring-success"
+            ]
+          }
+        ],
+        "purpose": "This section explains the urgency and importance for businesses to start measuring AI visibility, highlighting buyer behavior and competitive insights."
+      },
+      {
+        "heading": "What should you measure in AI answers?",
+        "key_points": [
+          {
+            "claim": "To measure AI visibility, track mentions (brand name appears), citations (site listed as source), and recommendations (explicitly judged suitable) separately for each question on each AI engine.",
+            "source_ids": [
+              1
+            ],
+            "sources": [
+              "https://graph.digital/guides/ai-visibility/measuring-success"
+            ]
+          },
+          {
+            "claim": "The three core AI visibility metrics are mention rate, citation rate, and recommendation rate, measured per engine.",
+            "source_ids": [
+              2
+            ],
+            "sources": [
+              "https://promptlyfound.com/measurement/ai-visibility-metrics"
+            ]
+          },
+          {
+            "claim": "A 'mention' is when the AI answer names your company or brand, while a 'citation' is when it lists a page on your site among its sources, and a 'recommendation' is when it explicitly judges you suitable for the buyer's need.",
+            "source_ids": [
+              1
+            ],
+            "sources": [
+              "https://graph.digital/guides/ai-visibility/measuring-success"
+            ]
+          }
+        ],
+        "purpose": "This section defines the core metrics for AI visibility: mentions, citations, and recommendations, and explains why they should be tracked separately."
+      },
+      {
+        "heading": "Where should you start measuring AI visibility?",
+        "key_points": [
+          {
+            "claim": "Start measuring AI visibility with the generative AI performance report in Google Search Console, which is free.",
+            "source_ids": [
+              1
+            ],
+            "sources": [
+              "https://graph.digital/guides/ai-visibility/measuring-success"
+            ]
+          },
+          {
+            "claim": "Google Search Console's generative AI report covers Google's AI features but not other engines like ChatGPT, Gemini, or Perplexity.",
+            "source_ids": [
+              1
+            ],
+            "sources": [
+              "https://graph.digital/guides/ai-visibility/measuring-success"
+            ]
+          },
+          {
+            "claim": "For other AI engines, marketers should run a fixed set of buyer questions and record mentions, citations, and recommendations.",
+            "source_ids": [
+              1
+            ],
+            "sources": [
+              "https://graph.digital/guides/ai-visibility/measuring-success"
+            ]
+          }
+        ],
+        "purpose": "This section guides marketers on where to begin measuring AI visibility, from free tools to custom question sets for various AI engines."
+      },
+      {
+        "heading": "How do you measure AI visibility across AI engines?",
+        "key_points": [
+          {
+            "claim": "To measure AI visibility across engines, run the same fixed set of at least 50 mostly unbranded buyer questions three times on each engine (e.g., ChatGPT, Gemini, Perplexity, Google AI Overviews) monthly.",
+            "source_ids": [
+              1,
+              3
+            ],
+            "sources": [
+              "https://graph.digital/guides/ai-visibility/measuring-success",
+              "https://georgechrysochou.com/insights/how-to-measure-ai-search-visibility"
+            ]
+          },
+          {
+            "claim": "Record every run, pooling the three runs into mention, citation, and recommendation rates for each engine.",
+            "source_ids": [
+              1
+            ],
+            "sources": [
+              "https://graph.digital/guides/ai-visibility/measuring-success"
+            ]
+          },
+          {
+            "claim": "Keep engines separate in reporting, as overlap in cited companies between engines can be as low as 4.7%-6.9%.",
+            "source_ids": [
+              1
+            ],
+            "sources": [
+              "https://graph.digital/guides/ai-visibility/measuring-success"
+            ]
+          }
+        ],
+        "purpose": "This section provides a step-by-step methodology for consistently measuring AI visibility across multiple AI engines."
+      },
+      {
+        "heading": "How often should you measure AI visibility, and how do you read the trend?",
+        "key_points": [
+          {
+            "claim": "Graph recommends measuring AI visibility monthly on a fixed core of questions, as a month aligns with how fast most teams can act on findings.",
+            "source_ids": [
+              1
+            ],
+            "sources": [
+              "https://graph.digital/guides/ai-visibility/measuring-success"
+            ]
+          },
+          {
+            "claim": "Content often takes around two weeks to start appearing in AI search results, making monthly measurement a practical cadence.",
+            "source_ids": [
+              1
+            ],
+            "sources": [
+              "https://graph.digital/guides/ai-visibility/measuring-success"
+            ]
+          },
+          {
+            "claim": "A simple monthly scorecard should include mention, citation, and recommendation rates for each engine, showing changes from the previous month and comparing against competitors.",
+            "source_ids": [
+              1
+            ],
+            "sources": [
+              "https://graph.digital/guides/ai-visibility/measuring-success"
+            ]
+          }
+        ],
+        "purpose": "This section advises on the optimal frequency for measuring AI visibility and how to interpret the results for actionable insights."
+      }
+    ],
+    "target_keyword": "measure AI visibility",
+    "working_title": "Measuring AI Visibility: A Marketer's Guide to AEO Success"
+  },
+  "checks": {
+    "schema_errors": [],
+    "sections": 5,
+    "key_points": 15,
+    "invalid_source_ids": [],
+    "all_sources_cited": true,
+    "numeric_claims": 3,
+    "numbers_checked": 4,
+    "numbers_in_cited_page": 4,
+    "numbers_only_in_notes": 0,
+    "numbers_unsupported": 0
+  },
+  "factcheck": [
+    {
+      "claim": "In 2026, 94% of business buyers report using AI in their buying process.",
+      "sources": [
+        "https://graph.digital/guides/ai-visibility/measuring-success"
+      ],
+      "numbers": [
+        {
+          "n": "94",
+          "in_notes": false,
+          "in_cited_page": true
+        }
+      ],
+      "unreadable_sources": []
+    },
+    {
+      "claim": "To measure AI visibility across engines, run the same fixed set of at least 50 mostly unbranded buyer questions three times on each engine (e.g., ChatGPT, Gemini, Perplexity, Google AI Overviews) monthly.",
+      "sources": [
+        "https://graph.digital/guides/ai-visibility/measuring-success",
+        "https://georgechrysochou.com/insights/how-to-measure-ai-search-visibility"
+      ],
+      "numbers": [
+        {
+          "n": "50",
+          "in_notes": true,
+          "in_cited_page": true
+        }
+      ],
+      "unreadable_sources": []
+    },
+    {
+      "claim": "Keep engines separate in reporting, as overlap in cited companies between engines can be as low as 4.7%-6.9%.",
+      "sources": [
+        "https://graph.digital/guides/ai-visibility/measuring-success"
+      ],
+      "numbers": [
+        {
+          "n": "4.7",
+          "in_notes": false,
+          "in_cited_page": true
+        },
+        {
+          "n": "6.9",
+          "in_notes": false,
+          "in_cited_page": true
+        }
+      ],
+      "unreadable_sources": []
+    }
+  ]
+}

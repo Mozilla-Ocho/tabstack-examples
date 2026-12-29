@@ -1,0 +1,24 @@
+{
+  "name": "tabstack-example-research-to-structured-content",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Topic to cited outline JSON (/research then /generate/json) and URL to content brief JSON (/generate/json), with every number and quote checked against its source page.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "tsx src/run.ts",
+    "balanced": "tsx src/run.ts --balanced",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@tabstack/sdk": "^2.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2"
+  }
+}

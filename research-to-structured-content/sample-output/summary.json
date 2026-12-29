@@ -1,0 +1,36 @@
+{
+  "a": {
+    "schema_errors": [],
+    "sections": 5,
+    "key_points": 15,
+    "invalid_source_ids": [],
+    "all_sources_cited": true,
+    "numeric_claims": 3,
+    "numbers_checked": 4,
+    "numbers_in_cited_page": 4,
+    "numbers_only_in_notes": 0,
+    "numbers_unsupported": 0
+  },
+  "aBalanced": null,
+  "b": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Content_marketing",
+      "schema_errors": [],
+      "verbatim_rate": 1,
+      "page_markdown_chars": 55031
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+      "schema_errors": [],
+      "verbatim_rate": 1,
+      "page_markdown_chars": 94793
+    },
+    {
+      "url": "https://react.dev/learn",
+      "schema_errors": [],
+      "verbatim_rate": 1,
+      "page_markdown_chars": 26017
+    }
+  ],
+  "errors": []
+}
