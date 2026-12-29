@@ -60,7 +60,8 @@ document.getElementById('ask').addEventListener('submit', (e) => {
   })
   // EventSource reconnects on its own, and a reconnect would start a second, billed call.
   events.onerror = () => {
-    if (events.readyState !== EventSource.CLOSED) status.textContent = 'Connection lost'
+    // CLOSED here means the server refused the request (a 400 for an empty or long question).
+    status.textContent = events.readyState === EventSource.CLOSED ? 'Request failed' : 'Connection lost'
     events.close()
   }
 })

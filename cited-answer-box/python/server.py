@@ -71,7 +71,7 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
 
         def send(event, data):
-            # A closed browser tab raises BrokenPipeError here, which ends the stream.
+            # A closed browser tab raises BrokenPipeError or ConnectionResetError here, which ends the stream.
             self.wfile.write(f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n".encode())
             self.wfile.flush()
 
