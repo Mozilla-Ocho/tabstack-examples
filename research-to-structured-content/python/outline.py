@@ -125,5 +125,7 @@ try:
     sys.exit(2 if bad_ids or unsupported else 0)
 except APIStatusError as err:
     sys.exit(f"{err.status_code} {err.message}")
-except Exception as err:
+except RuntimeError as err:
     sys.exit(str(err))
+except Exception as err:  # for example a KeyError when the outline is missing a field
+    sys.exit(f"{type(err).__name__}: {err}")
