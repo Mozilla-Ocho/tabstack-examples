@@ -82,7 +82,7 @@ class Handler(BaseHTTPRequestHandler):
             if self.path == "/search":
                 try:
                     count = float(body.get("count"))
-                except (TypeError, ValueError):
+                except (TypeError, ValueError, OverflowError):
                     count = 0.0
                 n = int(count) if count.is_integer() and count > 0 else 5  # inf, nan and 2.5 fall back to 5
                 return self.send(200, search(str(body.get("query") or ""), n))
