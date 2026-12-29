@@ -77,7 +77,7 @@ def main(question):
     messages = [
         {
             "role": "system",
-            # Small models can reject tool results dated after their training; give them today's date.
+            # qwen3:8b rejected a tool result as future-dated until the prompt gave it today's date.
             "content": (
                 f"Today is {date.today().isoformat()}. "
                 "Call web_research for anything that may have changed after your training. "
@@ -101,7 +101,7 @@ def main(question):
             try:
                 result = run_tool(name, json.loads(arguments))
             except ValueError:
-                result = f"{name} failed: arguments were not valid JSON"  # small models sometimes send broken JSON
+                result = f"{name} failed: arguments were not valid JSON"  # a model can send arguments that are not valid JSON; report it so the model can retry
             messages.append({"role": "tool", "tool_call_id": call["id"], "content": result})
 
 

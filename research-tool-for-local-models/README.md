@@ -1,6 +1,6 @@
 # Web research tool for a local model
 
-Give a model you run on Ollama two web tools it calls on its own: `web_research` for questions that need current information, and `read_url` for a link the user pastes. The answer comes back with the sources the tools returned, so citations survive even when a small model drops them. Built for developers who run their own models and want them grounded in live sources without building a search and fetch stack.
+Give a model you run on Ollama two web tools it calls on its own: `web_research` for questions that need current information, and `read_url` for a link the user pastes. The answer comes back with the sources the tools returned, so citations survive even when the model drops them. Built for developers who run their own models and want them grounded in live sources without building a search and fetch stack.
 
 The folder also has an adapter that answers Open WebUI's "External" web search and web loader requests with Tabstack, and a latency benchmark next to a local SearXNG.
 
@@ -157,7 +157,7 @@ To use the tools in your own harness, copy the two calls from `src/tabstack.ts` 
 | `TABSTACK_API_KEY: Set TABSTACK_API_KEY first.` | The key is not set in this shell | `export TABSTACK_API_KEY=your-key`, then run again |
 | `401 Unauthorized - Invalid token` | The key is wrong or revoked | Copy the key again from the console |
 | `error: Ollama returned 404: {"error":"model 'name' not found"}` in `npm run chat` | The model in `OLLAMA_MODEL` is not pulled | `ollama pull <model>`; `npm start` pulls it for you |
-| A case shows `FAIL` with `"calledExpectedTool":false` | The model answered without calling the tool the case expects | Try another model with tool calling, or run again; small models vary between runs |
+| A case shows `FAIL` with `"calledExpectedTool":false` | The model answered without calling the tool the case expects | Try another model with tool calling, or run again; the model's tool choice varies between runs |
 | Open WebUI shows no results | The adapter is on 127.0.0.1 or the key does not match | Set `ADAPTER_KEY` and enter the same key in Open WebUI |
 
 ## Docs

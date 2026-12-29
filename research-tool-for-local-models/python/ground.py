@@ -69,7 +69,7 @@ def web_research(question, sources):
 
 
 def read_url(url, sources):
-    """One markdown extract call, trimmed for a small model."""
+    """One markdown extract call, trimmed to fit an 8B model's context."""
     page = client.extract.markdown(url=url, metadata=True)
     title = (page.metadata.title if page.metadata else None) or url
     sources.append({"url": url, "title": title})
