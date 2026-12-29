@@ -75,6 +75,21 @@ With `MODES=fast,balanced`, from an earlier live run ([sample-output/brief-fast-
 
 In that run the fast report left out GAAP net income and GAAP diluted EPS; the balanced report matched on every figure it stated. A fast-only brief: [sample-output/brief-fast.md](sample-output/brief-fast.md).
 
+## Python
+
+`python/brief.py` is the brief script from the docs page in Python: one cited research call, market figures read from the cited pages and checked against the report, and the latest quarter from the company's own release. The code is explained on [Build an analyst brief from many sources](https://docs.tabstack.ai/use-cases/analyst-brief).
+
+It needs Python 3.9 or later and the Tabstack Python SDK:
+
+```bash
+cd tabstack-examples/analyst-research-brief
+pip install tabstack
+export TABSTACK_API_KEY=your-key
+python python/brief.py
+```
+
+A live run cost 610 credits. The markdown brief and the fast and balanced comparison are TypeScript only.
+
 ## Cost per run
 
 | Call | Count in the live run | Credits |
