@@ -1,0 +1,36 @@
+[
+  {
+    "id": "google-flights-extract",
+    "ok": true,
+    "ms": 27466,
+    "originStatus": "200",
+    "finalUrl": "https://www.google.com/travel/flights?curr=USD&hl=en&q=Flights+to+JFK+from+SFO+on+2027-01-26+one+way+economy",
+    "data": {
+      "date": "Tue, Jan 26",
+      "options": [
+        {
+          "arrive": "3:30 PM",
+          "carrier": "Delta",
+          "depart": "7:00 AM",
+          "price": "$119",
+          "stops": "Nonstop"
+        },
+        {
+          "arrive": "2:23 PM",
+          "carrier": "JetBlue",
+          "depart": "6:00 AM",
+          "price": "$123",
+          "stops": "Nonstop"
+        },
+        {
+          "arrive": "3:45 PM",
+          "carrier": "American",
+          "depart": "7:15 AM",
+          "price": "$123",
+          "stops": "Nonstop"
+        }
+      ],
+      "route": "San Francisco to New York"
+    }
+  }
+]

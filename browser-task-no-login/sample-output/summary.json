@@ -1,0 +1,67 @@
+[
+  {
+    "id": "google-flights-deeplink",
+    "attempt": 1,
+    "success": true,
+    "wallS": 53.5,
+    "firstEventS": 0.3,
+    "actions": 2,
+    "iterations": 4,
+    "error": null,
+    "asExpected": true,
+    "interactiveRequests": 0,
+    "paymentLikeUrls": 0
+  },
+  {
+    "id": "caltrain-trip",
+    "attempt": 1,
+    "success": true,
+    "wallS": 50.9,
+    "firstEventS": 0.4,
+    "actions": 2,
+    "iterations": 2,
+    "error": null,
+    "asExpected": true,
+    "interactiveRequests": 0,
+    "paymentLikeUrls": 0
+  },
+  {
+    "id": "bart-planner-direct",
+    "attempt": 1,
+    "success": true,
+    "wallS": 100.6,
+    "firstEventS": 0.5,
+    "actions": 5,
+    "iterations": 7,
+    "error": null,
+    "asExpected": true,
+    "interactiveRequests": 0,
+    "paymentLikeUrls": 0
+  },
+  {
+    "id": "kahoot-pin",
+    "attempt": 1,
+    "success": true,
+    "wallS": 24.5,
+    "firstEventS": 0.3,
+    "actions": 2,
+    "iterations": 2,
+    "error": null,
+    "asExpected": true,
+    "interactiveRequests": 1,
+    "paymentLikeUrls": 0
+  },
+  {
+    "id": "sfmta-direct",
+    "attempt": 1,
+    "success": false,
+    "wallS": 19.8,
+    "firstEventS": 0.5,
+    "actions": 1,
+    "iterations": 1,
+    "error": "TASK_ABORTED",
+    "asExpected": true,
+    "interactiveRequests": 1,
+    "paymentLikeUrls": 0
+  }
+]

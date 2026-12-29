@@ -1,0 +1,25 @@
+{
+  "name": "tabstack-example-browser-task-no-login",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multi-step browser tasks on travel, transit and form sites that need no login, through Tabstack /automate with interactive mode, plus a one-call /extract/json fare lookup.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "start": "tsx src/run.ts && tsx src/fares.ts",
+    "tasks": "tsx src/run.ts",
+    "fares": "tsx src/fares.ts",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@tabstack/sdk": "^2.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2"
+  }
+}
