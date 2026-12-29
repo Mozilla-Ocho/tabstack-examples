@@ -98,7 +98,7 @@ In this run the model answered the first task without a tool call, and on the se
 | `npm run lookup` | 1 fast `/research` action | 250 |
 | `npm start` (the live run above) | 2 `docs_lookup` calls | 500 |
 | `npm run bench` | 20 fast `/research` actions | 5,000 |
-| `npm run bench:extract` | 38 `/extract/markdown` calls (19 pages, cold and warm) | 380 |
+| `npm run bench:extract` | 38 `/extract/markdown` reads (19 pages, cold and warm), plus one call per `effort: "max"` retry (2 in the live run) | 380 as the script counts the reads; each retry is 10 more |
 
 A `fetch_docs_page` call is 10 credits. At the [pricing page](https://docs.tabstack.ai/pricing) rates.
 
