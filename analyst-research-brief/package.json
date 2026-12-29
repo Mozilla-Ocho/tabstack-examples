@@ -1,0 +1,24 @@
+{
+  "name": "tabstack-example-analyst-research-brief",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Meeting-prep brief for an analyst: Tabstack /research for the cited answer, /extract/json for figures, each report figure checked against its page.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "start": "tsx src/run.ts",
+    "render": "tsx src/render.ts",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@tabstack/sdk": "^2.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2"
+  }
+}
