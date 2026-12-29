@@ -1,0 +1,28 @@
+{
+  "name": "tabstack-example-research-tool-for-local-models",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A model on Ollama with two Tabstack web tools: /research for current questions, /extract/markdown for pasted links. Plus an Open WebUI adapter.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "bash scripts/run-all.sh",
+    "chat": "tsx src/chat.ts",
+    "adapter": "tsx src/openwebui-adapter.ts",
+    "demo": "tsx scripts/demo.ts",
+    "check-adapter": "tsx scripts/check-adapter.ts",
+    "bench": "bash scripts/bench.sh",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@tabstack/sdk": "^2.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2"
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "at": "2026-12-29T20:37:59.008Z",
+  "model": "qwen3:8b",
+  "pass": 4,
+  "total": 4,
+  "cases": [
+    {
+      "id": "full-moon",
+      "prompt": "When is the next full moon?",
+      "expectTool": "web_research",
+      "model": "qwen3:8b",
+      "ok": true,
+      "checks": {
+        "calledExpectedTool": true,
+        "toolSucceeded": true,
+        "answerCitesSource": true
+      },
+      "tools": [
+        {
+          "tool": "web_research",
+          "args": {
+            "question": "When is the next full moon?"
+          },
+          "ms": 8080.0677080000005,
+          "ok": true,
+          "detail": "actions=1 sources=6 trace=<trace-id>"
+        }
+      ],
+      "answer": "The next full moon, known as the **Wolf Moon**, will occur on **Friday, January 22, 2027**, at **12:17 PM UTC**. It will also be a **Supermoon**, with the Moon approximately **357,634 km** from Earth [1][4].\n\nSource:\n[1] Full Moon Calendar 2026 and 2027: Dates, Names and Signs - https://freeastrocartographychart.com/full-moon-calendar",
+      "sources": [
+        {
+          "url": "https://freeastrocartographychart.com/full-moon-calendar",
+          "title": "Full Moon Calendar 2026 and 2027: Dates, Names and Signs",
+          "claims": []
+        },
+        {
+          "url": "https://skylumi.org/library/full-moon-calendar",
+          "title": "Full moon calendar 2026–2027: every date and UTC time · Skylumi",
+          "claims": []
+        },
+        {
+          "url": "https://astrodamus.net/full-moon",
+          "title": "Full Moon Calendar 2026–2027: Dates, Times and Names",
+          "claims": []
+        },
+        {
+          "url": "https://cv.cm/en/datasets/full-moon-dates",
+          "title": "Full Moon 2027 and 2028 Dates: Times, Names and Supermoons | cv.cm",
+          "claims": []
+        },
+        {
+          "url": "https://www.astronomy.com/observing/full-moon-calendar-dates-times-types-na",
+          "title": "2026 Full Moon calendar: When to see the Full Moon and phases",
+          "claims": []
+        },
+        {
+          "url": "https://thesciencebeat.com/night-sky/full-moon-names-calendar",
+          "title": "Full Moon Calendar 2026-2027: Dates, Times, Names",
+          "claims": []
+        }
+      ],
+      "pages": [],
+      "modelMs": 7790.840375,
+      "toolMs": 8080.300167,
+      "totalMs": 15871.191208
+    },
+    {
+      "id": "ollama-release",
+      "prompt": "What is the latest Ollama release version, and what changed in it?",
+      "expectTool": "web_research",
+      "model": "qwen3:8b",
+      "ok": true,
+      "checks": {
+        "calledExpectedTool": true,
+        "toolSucceeded": true,
+        "answerCitesSource": true
+      },
+      "tools": [
+        {
+          "tool": "web_research",
+          "args": {
+            "question": "What is the latest Ollama release version, and what changed in it?"
+          },
+          "ms": 6974.649791,
+          "ok": true,
+          "detail": "actions=1 sources=3 trace=<trace-id>"
+        }
+      ],
+      "answer": "The latest Ollama release is **v0.40.26**, published on **December 24, 2026**. This version introduces an **experimental coding agent** accessible via `ollama run -x`, which allows models to read and edit files and execute shell commands within a project folder, with an AI reviewer for approving actions [3]. \n\nOther notable changes include:\n- **More reliable tool calling** for Muse Glimmer 1.0 and 1.5.\n- The OpenAI-compatible `/v1/chat/completions` API now accepts blank tool call arguments without error [2].\n- Performance improvements such as **faster responses** in Claude Code on the MLX runner and **faster streaming of long responses** through the OpenAI-compatible Responses API [2][3].\n- Fixes for the macOS installer script and clarifications in cloud model authentication documentation [2].\n- Internal updates include `mlxrunner` isolating scoring scratch cache tests, rejecting CUDA startup without a visible GPU, and improvements to `ollama run -x` for saving/loading chats as JSON and enhanced input/rendering [1].\n\nSources:\n[1] Release v0.40.26 · ollama/ollama · GitHub - https://github.com/ollama/ollama/releases/tag/v0.40.26-rc1\n[2] Releases · ollama/ollama · GitHub - https://github.com/Ollama/ollama/releases\n[3] Ollama 0.40.26 adds a coding agent to ollama run · GeekByte - https://geekbyte.com/post/ollama-0-40-26-run-x-coding-agent",
+      "sources": [
+        {
+          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26-rc1",
+          "title": "Release v0.40.26 · ollama/ollama · GitHub",
+          "claims": []
+        },
+        {
+          "url": "https://github.com/Ollama/ollama/releases",
+          "title": "Releases · ollama/ollama · GitHub",
+          "claims": []
+        },
+        {
+          "url": "https://geekbyte.com/post/ollama-0-40-26-run-x-coding-agent",
+          "title": "Ollama 0.40.26 adds a coding agent to ollama run · GeekByte",
+          "claims": []
+        }
+      ],
+      "pages": [],
+      "modelMs": 8580.254958,
+      "toolMs": 6974.700124999999,
+      "totalMs": 15554.978042000002
+    },
+    {
+      "id": "pasted-link",
+      "prompt": "What does this page say the default request timeout is? https://docs.searxng.org/admin/settings/settings_outgoing.html",
+      "expectTool": "read_url",
+      "expectUrl": "https://docs.searxng.org/admin/settings/settings_outgoing.html",
+      "model": "qwen3:8b",
+      "ok": true,
+      "checks": {
+        "calledExpectedTool": true,
+        "toolSucceeded": true,
+        "answerCitesSource": true,
+        "readExactUrl": true
+      },
+      "tools": [
+        {
+          "tool": "read_url",
+          "args": {
+            "url": "https://docs.searxng.org/admin/settings/settings_outgoing.html"
+          },
+          "ms": 480.26545799999803,
+          "ok": true,
+          "detail": "cache=fetch-hit chars=3516 trace=<trace-id>"
+        }
+      ],
+      "answer": "The default request timeout is **2.0 seconds**, as specified in the `request_timeout` parameter in the provided documentation. This value is cited from the page content at [https://docs.searxng.org/admin/settings/settings_outgoing.html](https://docs.searxng.org/admin/settings/settings_outgoing.html).",
+      "sources": [],
+      "pages": [
+        {
+          "url": "https://docs.searxng.org/admin/settings/settings_outgoing.html",
+          "title": "outgoing:¶"
+        }
+      ],
+      "modelMs": 3020.339374999996,
+      "toolMs": 480.2694169999959,
+      "totalMs": 3500.621041000002
+    },
+    {
+      "id": "no-web-needed",
+      "prompt": "What is 17 times 23?",
+      "expectTool": null,
+      "model": "qwen3:8b",
+      "ok": true,
+      "checks": {
+        "noToolCalled": true
+      },
+      "tools": [],
+      "answer": "17 times 23 is 391. This is a mathematical calculation that does not require external information.",
+      "sources": [],
+      "pages": [],
+      "modelMs": 594.224374999998,
+      "toolMs": 0,
+      "totalMs": 594.231749999999
+    }
+  ]
+}

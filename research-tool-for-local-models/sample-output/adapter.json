@@ -1,0 +1,43 @@
+{
+  "at": "2026-12-29T20:38:08.648Z",
+  "ok": true,
+  "checks": {
+    "searchIsList": true,
+    "searchHasResults": true,
+    "searchRespectsCount": true,
+    "searchShape": true,
+    "loadIsList": true,
+    "loadShape": true,
+    "loadSkipsFailures": true,
+    "rejectsWrongKey": true
+  },
+  "search": {
+    "ms": 5520.930083,
+    "results": [
+      {
+        "link": "https://github.com/open-webui/open-webui/releases",
+        "title": "Releases · open-webui/open-webui · GitHub",
+        "snippet": "The latest Open WebUI release is **v0.14.3**, which was released approximately **two weeks ago** from the current date, placing its release on or around **December 15, 2026** [1]. Key additions in **v0.14.3** include improved **chat controls**, faster handling of **large canvas edits**, and various **accessibility improvements** [1]. It also rectifies problems with **Markdown and code previews** for API-uploaded files, ensures proper function with **Qdrant strict mode**, and refines **API client"
+      }
+    ]
+  },
+  "load": {
+    "ms": 3691.711042,
+    "docs": [
+      {
+        "metadata": {
+          "source": "https://ollama.com/blog",
+          "title": "Blog · Ollama"
+        },
+        "chars": 10294
+      },
+      {
+        "metadata": {
+          "source": "https://github.com/open-webui/open-webui/releases",
+          "title": "Releases · open-webui/open-webui"
+        },
+        "chars": 86367
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+# Minimal local SearXNG for the latency comparison only. JSON output on, as Open WebUI needs.
+use_default_settings: true
+server:
+  secret_key: "local-benchmark-only-not-a-secret"
+  limiter: false
+  image_proxy: false
+search:
+  formats:
+    - html
+    - json

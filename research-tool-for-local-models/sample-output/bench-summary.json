@@ -1,0 +1,78 @@
+{
+  "at": "2026-12-29T20:12:36.164Z",
+  "rounds": 1,
+  "summary": [
+    {
+      "kind": "searxng_links",
+      "n": 5,
+      "ok": 5,
+      "p50_ms": 407,
+      "p90_ms": 817,
+      "max_ms": 817,
+      "credits": 0
+    },
+    {
+      "kind": "searxng_plus_raw_fetch_top3",
+      "n": 5,
+      "ok": 5,
+      "p50_ms": 1795,
+      "p90_ms": 2390,
+      "max_ms": 2390,
+      "credits": 0
+    },
+    {
+      "kind": "searxng_plus_extract_top3",
+      "n": 5,
+      "ok": 5,
+      "p50_ms": 952,
+      "p90_ms": 1431,
+      "max_ms": 1431,
+      "credits": 150
+    },
+    {
+      "kind": "research_fast",
+      "n": 5,
+      "ok": 5,
+      "p50_ms": 5873,
+      "p90_ms": 9809,
+      "max_ms": 9809,
+      "credits": 1250
+    },
+    {
+      "kind": "extract_default_1",
+      "n": 5,
+      "ok": 5,
+      "p50_ms": 277,
+      "p90_ms": 576,
+      "max_ms": 576,
+      "credits": 50
+    },
+    {
+      "kind": "extract_default_2",
+      "n": 5,
+      "ok": 5,
+      "p50_ms": 132,
+      "p90_ms": 355,
+      "max_ms": 355,
+      "credits": 50
+    },
+    {
+      "kind": "extract_nocache_standard",
+      "n": 5,
+      "ok": 5,
+      "p50_ms": 393,
+      "p90_ms": 1721,
+      "max_ms": 1721,
+      "credits": 50
+    },
+    {
+      "kind": "extract_nocache_min",
+      "n": 5,
+      "ok": 5,
+      "p50_ms": 501,
+      "p90_ms": 891,
+      "max_ms": 891,
+      "credits": 50
+    }
+  ]
+}
