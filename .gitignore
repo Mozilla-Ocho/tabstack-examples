@@ -10,3 +10,8 @@ node_modules/
 */results/
 */runs/
 */state/
+
+# Output the Python files write when run from an example folder
+page-change-monitor/monitor-state/
+page-change-monitor/changes.json
+help-center-import/chunks.jsonl
