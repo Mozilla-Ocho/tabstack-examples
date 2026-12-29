@@ -1,3 +1,4 @@
+import hmac
 import json
 import os
 import re
@@ -66,16 +67,17 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         try:
-            if self.headers.get("Authorization") != f"Bearer {ADAPTER_KEY}":
+            if not hmac.compare_digest(self.headers.get("Authorization", ""), f"Bearer {ADAPTER_KEY}"):
                 return self.send(401, {"error": "unauthorized"})
-            length = int(self.headers.get("Content-Length") or 0)
             try:
-                body = json.loads(self.rfile.read(length) or b"{}")
+                body = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
             except ValueError:
                 return self.send(400, {"error": "request body is not JSON"})
+            if not isinstance(body, dict):
+                return self.send(400, {"error": "request body is not a JSON object"})
             if self.path == "/search":
-                count = body.get("count")
-                n = count if isinstance(count, int) and count > 0 else 5
+                count = str(body.get("count", ""))
+                n = int(count) if count.isdigit() and int(count) > 0 else 5
                 return self.send(200, search(str(body.get("query") or ""), n))
             if self.path == "/load":
                 urls = body.get("urls")
@@ -88,5 +90,5 @@ class Handler(BaseHTTPRequestHandler):
         pass  # keep the console quiet
 
 
-print(f"Open WebUI adapter on http://localhost:{PORT}", file=sys.stderr)
+print(f"Open WebUI adapter listening on port {PORT}", file=sys.stderr)
 ThreadingHTTPServer(("", PORT), Handler).serve_forever()

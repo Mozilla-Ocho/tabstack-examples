@@ -22,8 +22,8 @@ calls = 0
 def read(url, content):
     """One markdown extract call that keeps the provenance headers."""
     global calls
-    calls += 1
     raw = client.extract.with_raw_response.markdown(url=url, content=content, metadata=True, nocache=True)
+    calls += 1
     data = raw.parse()
     title = (data.metadata.title if data.metadata else None) or url
     return {
@@ -54,7 +54,11 @@ def discover():
     categories = [u for u in links(index["markdown"], base) if "/categories/" in u]
     articles = {}  # article id -> URL
     for category in categories:
-        page = read(category, "full")
+        try:
+            page = read(category, "full")
+        except APIError as error:
+            print(f"skipped {category}: {error}", file=sys.stderr)
+            continue
         for url in links(page["markdown"], base):
             match = re.search(r"/articles/(\d+)", url)
             if match and match.group(1) not in articles:
@@ -64,7 +68,7 @@ def discover():
 
 
 def chunk(markdown, source):
-    """Split on headings and bold-only lines, cap chunks on paragraph boundaries, keep the PDF page."""
+    """Split on headings and bold-only lines, start a new chunk at a paragraph past the cap, keep the PDF page."""
     chunks, path, lines, page = [], [], [], None
 
     def flush():

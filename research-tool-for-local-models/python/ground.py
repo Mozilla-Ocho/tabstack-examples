@@ -61,7 +61,7 @@ def web_research(question, sources):
             cited = event.data.metadata.cited_pages or []
             sources.extend({"url": p.url, "title": p.title or "(untitled)"} for p in cited)
             if not cited:
-                return "No cited sources found. Tell the user the answer is unverified."
+                return "Report (no cited sources; tell the user it is unverified):\n" + event.data.report
             report = re.sub(r"\[(\d+)\]", lambda m: f"[{int(m.group(1)) + offset}]", event.data.report)
             lines = [f"[{offset + i}] {p.title or '(untitled)'} - {p.url}" for i, p in enumerate(cited, 1)]
             return "Report:\n" + report + "\n\nSources:\n" + "\n".join(lines)

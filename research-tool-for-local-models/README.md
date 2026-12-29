@@ -40,7 +40,7 @@ Other commands:
 
 ```bash
 npm run chat      # talk to the model with both tools; an empty line quits
-npm run adapter   # Open WebUI adapter on :8788
+npm run adapter   # Open WebUI adapter listening on port 8788
 npm run bench     # latency of each path next to a local SearXNG (Docker), about 1,600 credits
 ```
 
@@ -111,7 +111,7 @@ pip install tabstack
 export TABSTACK_API_KEY=your-key
 python python/ground.py "What is the latest Node.js LTS release?"
 python python/web_tools_openai.py "Summarize https://example.com in one sentence."
-ADAPTER_KEY=choose-a-long-random-string python python/openwebui_adapter.py   # on :8788
+ADAPTER_KEY=choose-a-long-random-string python python/openwebui_adapter.py   # listening on port 8788
 ```
 
 `ground.py` and `web_tools_openai.py` need Ollama running with `qwen3:8b` pulled (`ollama pull qwen3:8b`); set `OLLAMA_MODEL` or `MODEL` for another model with tool calling. In live runs a research turn cost 250 credits, a link 10, and a question with no tool call nothing.

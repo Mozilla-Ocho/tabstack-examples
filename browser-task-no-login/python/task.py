@@ -22,8 +22,7 @@ ANSWERS = [(re.compile(r"pin|game", re.I), "000000")]
 
 
 def field_value(field):
-    text = f"{field.label} {field.description or ''}"
-    return next((value for pattern, value in ANSWERS if pattern.search(text)), None)
+    return next((value for pattern, value in ANSWERS if pattern.search(field.label)), None)
 
 
 def answer(request_id, fields):
@@ -71,6 +70,7 @@ def main():
                 print(data.final_answer)
                 return
             sys.exit(f"Stopped: {data.error.code if data.error else ''} {data.final_answer or ''}")
+    sys.exit("automate stream ended before the complete event")
 
 
 if __name__ == "__main__":

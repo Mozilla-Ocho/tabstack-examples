@@ -98,7 +98,10 @@ def main(question):
             # In this shape, arguments arrive as a JSON string and each result goes back with the call's id.
             name, arguments = call["function"]["name"], call["function"]["arguments"]
             print(f"[tool] {name} {arguments}", file=sys.stderr)
-            result = run_tool(name, json.loads(arguments))
+            try:
+                result = run_tool(name, json.loads(arguments))
+            except ValueError:
+                result = f"{name} failed: arguments were not valid JSON"  # small models sometimes send broken JSON
             messages.append({"role": "tool", "tool_call_id": call["id"], "content": result})
 
 

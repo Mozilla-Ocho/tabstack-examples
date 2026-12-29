@@ -57,7 +57,7 @@ credits = 0
 
 
 def host(url):
-    return urlsplit(url).hostname.removeprefix("www.")
+    return (urlsplit(url).hostname or "").removeprefix("www.")
 
 
 def load(target_id):
@@ -79,7 +79,7 @@ def diff(before, after, key):
         {"key": k, "field": f, "from": old[k].get(f), "to": item.get(f)}
         for k, item in now.items()
         if k in old
-        for f in item
+        for f in sorted(set(item) | set(old[k]))
         if old[k].get(f) != item.get(f)
     ]
     return {
