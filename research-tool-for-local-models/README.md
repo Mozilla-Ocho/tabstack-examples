@@ -40,7 +40,7 @@ Other commands:
 
 ```bash
 npm run chat      # talk to the model with both tools; an empty line quits
-npm run adapter   # Open WebUI adapter listening on port 8788
+npm run adapter   # Open WebUI adapter on :8788
 npm run bench     # latency of each path next to a local SearXNG (Docker), about 1,600 credits
 ```
 
