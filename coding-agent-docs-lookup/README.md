@@ -91,6 +91,21 @@ In this run the model answered the first task without a tool call, and on the se
 
 `npm run bench:extract` ([sample-output/fetch-docs-page-bench.json](sample-output/fetch-docs-page-bench.json)): 19 of 19 pages read, p50 0.9 s on the first read and 0.13 s on a repeat read; 2 pages needed the retry at `effort: "max"`.
 
+## Python
+
+`python/docs_agent.py` is the agent from the docs page in Python: `docs_lookup` and `fetch_docs_page` tools in a loop on Ollama's native `/api/chat` with `qwen3:8b` thinking on. It is shorter than the TypeScript example and has no benchmark. The code is explained on [Give a coding agent a docs lookup tool](https://docs.tabstack.ai/use-cases/agent-docs-lookup).
+
+It needs Python 3.9 or later and the Tabstack Python SDK:
+
+```bash
+cd tabstack-examples/coding-agent-docs-lookup
+pip install tabstack
+export TABSTACK_API_KEY=your-key
+python python/docs_agent.py 'A teammate left this review comment on my Node.js PR: "fs.existsSync is deprecated, replace it with fs.promises.access". Should I change my code? Answer yes or no and why.'
+```
+
+It needs Ollama running with `qwen3:8b` pulled (`ollama pull qwen3:8b`). In live runs a lookup cost 250 credits and a page read 10, or 20 when a nesting-depth error is retried at `effort: "max"`.
+
 ## Cost per run
 
 | Command | Calls | Credits |
