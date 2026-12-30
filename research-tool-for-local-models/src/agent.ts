@@ -107,7 +107,7 @@ async function runTool(call: ToolCall, turn: Turn): Promise<string> {
       const offset = turn.sources.length;
       turn.sources.push(...r.sources);
       if (r.sources.length === 0) {
-        return "web_research found no cited sources for this question. Tell the user it is unverified.";
+        return `Report (no cited sources; tell the user it is unverified):\n${r.report}`;
       }
       // Renumber so citations stay unique across several research calls in one turn.
       const report = r.report.replace(/\[(\d+)\]/g, (_, n) => `[${Number(n) + offset}]`);
@@ -125,12 +125,19 @@ async function runTool(call: ToolCall, turn: Turn): Promise<string> {
         ok: true,
         detail: `cache=${p.cache} chars=${p.content.length} trace=${p.traceId}`,
       });
-      turn.pages.push({ url: p.finalUrl ?? p.url, title: p.title });
-      const body =
-        p.content.length > MAX_PAGE_CHARS
-          ? `${p.content.slice(0, MAX_PAGE_CHARS)}\n\n[truncated at ${MAX_PAGE_CHARS} of ${p.content.length} characters]`
-          : p.content;
-      return `URL: ${p.finalUrl ?? p.url}\nTitle: ${p.title ?? "(untitled)"}\n\n${body}`;
+      if (!p.content.trim()) {
+        return `The page was not read: ${p.finalUrl ?? p.url} came back with no text. Tell the user.`;
+      }
+      const cut = p.content.length > MAX_PAGE_CHARS;
+      const title = p.title ?? "(untitled)";
+      turn.pages.push({
+        url: p.finalUrl ?? p.url,
+        title: cut ? `${title} (only the first ${MAX_PAGE_CHARS} characters were read)` : title,
+      });
+      const note = cut
+        ? "The rest of this page was cut. If the answer is not below, say so; do not answer from memory.\n"
+        : "";
+      return `URL: ${p.finalUrl ?? p.url}\nTitle: ${title}\n${note}\n${p.content.slice(0, MAX_PAGE_CHARS)}`;
     }
     return `Unknown tool ${name}`;
   } catch (err) {

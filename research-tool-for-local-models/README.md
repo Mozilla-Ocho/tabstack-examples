@@ -131,7 +131,7 @@ At the [pricing page](https://docs.tabstack.ai/pricing) rates.
 
 1. The harness sends the conversation and two tool definitions to Ollama's `/api/chat`.
 2. When the model calls `web_research(question)`, the harness calls `client.agent.research({ query, mode: "fast" })` and returns the report with its numbered cited pages.
-3. When the model calls `read_url(url)`, the harness calls `client.extract.markdown({ url, metadata: true })` and returns the page trimmed to 8,000 characters for an 8B model.
+3. When the model calls `read_url(url)`, the harness calls `client.extract.markdown({ url, metadata: true })` and returns the page trimmed to 8,000 characters for an 8B model. A page that was cut says so in the printed source list, and a page with no text is reported to the model as not read.
 4. The model writes the reply; the harness appends the sources the tools returned.
 5. The adapter maps Open WebUI's `/search` request to `/research` (building the `[{link, title, snippet}]` list from the cited pages) and `/load` to `/extract/markdown`.
 

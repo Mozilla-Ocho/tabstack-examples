@@ -71,9 +71,13 @@ def web_research(question, sources):
 def read_url(url, sources):
     """One markdown extract call, trimmed to fit an 8B model's context."""
     page = client.extract.markdown(url=url, metadata=True)
+    if not page.content.strip():
+        return f"The page was not read: {url} came back with no text. Tell the user."
     title = (page.metadata.title if page.metadata else None) or url
-    sources.append({"url": url, "title": title})
-    return f"URL: {url}\nTitle: {title}\n\n{page.content[:MAX_PAGE_CHARS]}"
+    cut = len(page.content) > MAX_PAGE_CHARS
+    sources.append({"url": url, "title": f"{title} (only the first {MAX_PAGE_CHARS} characters were read)" if cut else title})
+    note = "The rest of this page was cut. If the answer is not below, say so; do not answer from memory.\n" if cut else ""
+    return f"URL: {url}\nTitle: {title}\n{note}\n{page.content[:MAX_PAGE_CHARS]}"
 
 
 def chat(messages, with_tools):

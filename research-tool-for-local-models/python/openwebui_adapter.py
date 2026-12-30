@@ -23,23 +23,25 @@ if not ADAPTER_KEY:
 def search(query, count):
     """External web search: {query, count} -> [{link, title, snippet}].
     Tabstack has no links-only endpoint, so the list comes from /research cited pages."""
-    for event in client.agent.research(query=query, mode="fast"):
-        if event.event == "error":
-            raise RuntimeError(f"research failed: {event.data.message}")
-        if event.event == "complete":
-            report = re.sub(r"\s+", " ", event.data.report)
-            # Cited pages can repeat one page under different query strings; keep the first of each.
-            seen, pages = set(), []
-            for page in event.data.metadata.cited_pages or []:
-                url = urlsplit(page.url)
-                key = f"{url.scheme}://{url.netloc}{url.path}"
-                if key not in seen:
-                    seen.add(key)
-                    pages.append(page)
-            return [
-                {"link": p.url, "title": p.title or p.url, "snippet": report[:500]}
-                for p in pages[:count]
-            ]
+    # "with" closes the stream when this returns early; left open, it can hang later calls from other threads.
+    with client.agent.research(query=query, mode="fast") as stream:
+        for event in stream:
+            if event.event == "error":
+                raise RuntimeError(f"research failed: {event.data.message}")
+            if event.event == "complete":
+                report = re.sub(r"\s+", " ", event.data.report)
+                # Cited pages can repeat one page under different query strings; keep the first of each.
+                seen, pages = set(), []
+                for page in event.data.metadata.cited_pages or []:
+                    url = urlsplit(page.url)
+                    key = f"{url.scheme}://{url.netloc}{url.path}"
+                    if key not in seen:
+                        seen.add(key)
+                        pages.append(page)
+                return [
+                    {"link": p.url, "title": p.title or p.url, "snippet": report[:500]}
+                    for p in pages[:count]
+                ]
     return []
 
 

@@ -52,11 +52,20 @@ def run_tool(name, args):
                     return f"web_research failed: {event.data.message}"
                 if event.event == "complete":
                     cited = event.data.metadata.cited_pages or []
+                    if not cited:
+                        return "Report (no cited sources; tell the user it is unverified):\n" + event.data.report
                     sources = [f"[{i}] {p.title or '(untitled)'} - {p.url}" for i, p in enumerate(cited, 1)]
                     return event.data.report + "\n\nSources:\n" + "\n".join(sources)
             return "web_research ended without an answer"
         if name == "read_url":
-            return client.extract.markdown(url=args["url"]).content[:MAX_PAGE_CHARS]
+            # metadata=True keeps the title block out of content, so an empty page is an empty string.
+            content = client.extract.markdown(url=args["url"], metadata=True).content
+            if not content.strip():
+                return f"The page was not read: {args['url']} came back with no text. Tell the user."
+            if len(content) <= MAX_PAGE_CHARS:
+                return content
+            note = "The rest of this page was cut. If the answer is not below, say so; do not answer from memory."
+            return f"{note}\n\n{content[:MAX_PAGE_CHARS]}"
         return f"Unknown tool {name}"
     except Exception as error:
         return f"{name} failed: {error}"
