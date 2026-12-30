@@ -127,6 +127,7 @@ Code: [src/homepage.ts](src/homepage.ts) (schema and extract call), [src/researc
 |---|---|---|
 | `Set TABSTACK_API_KEY first.` | The key is not set in this shell | `export TABSTACK_API_KEY=your-key`, then run again |
 | `ERROR 401 401 Unauthorized - Invalid token` | The key is wrong or revoked | Copy the key again from the console |
+| `Check the owner: <domain> now leads to <url>` | The site redirects to another company's site, often after a sale | Check who owns the company now before the record goes into the CRM |
 | A fact is null and listed in `dropped_unsourced` | The report cited it with a marker that matches no cited page | Expected; the record keeps only sourced facts. Rerun, or read the cited pages yourself |
 | `funding` fields are null | The company has no funding history the research found (a nonprofit, for example) | Expected; `mozilla.org` returns null funding |
 

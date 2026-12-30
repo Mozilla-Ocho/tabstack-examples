@@ -156,6 +156,11 @@ async function enrich(domain: string) {
     validation_problems: problems,
   }
   console.log(`${domain}: homepage ${hp.ms} ms${hp.error ? ' ERROR ' + hp.error : ''}, research ${rs.ms} ms${rs.error ? ' ERROR ' + rs.error : ''}, ${rs.cited.length} cited, news ${line.filled.news}, problems ${problems.length}`)
+  // A company that was bought can redirect to its new owner's site: name both, so a person checks the record.
+  const host = (url: string) => new URL(url).hostname.replace(/^www\./, '')
+  if (hp.finalUrl && host(hp.finalUrl) !== host(hp.requestedUrl)) {
+    console.error(`Check the owner: ${domain} now leads to ${hp.finalUrl}`)
+  }
   return line
 }
 

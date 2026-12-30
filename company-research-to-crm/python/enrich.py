@@ -4,6 +4,7 @@ import os
 import re
 import sys
 from datetime import datetime, timezone
+from urllib.parse import urlsplit
 
 from tabstack import AsyncTabstack
 
@@ -58,6 +59,9 @@ async def main():
 
     # Homepage facts: the source is the URL Tabstack read, after redirects.
     page_url = homepage.headers.get("x-tabstack-final-url")
+    host = lambda url: (urlsplit(url).hostname or "").removeprefix("www.")
+    if page_url and host(page_url) != host(f"https://{DOMAIN}"):
+        print(f"Check the owner: {DOMAIN} now leads to {page_url}", file=sys.stderr)
     for key, value in (await homepage.parse()).items():
         if value is None or value == "" or value == []:
             continue
