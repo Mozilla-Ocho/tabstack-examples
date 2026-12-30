@@ -122,7 +122,7 @@ For the 8 defaults: the first run cost 480 credits (8 × 60); the second run cos
 
 1. **Gate.** `client.extract.markdown({ url, effort, nocache: true }).withResponse()` returns the page as markdown. The script hashes it; if the hash matches the last snapshot, it skips the structured read.
 2. **Read.** `client.extract.json({ url, json_schema, effort, nocache: true }).withResponse()` returns the page as a list of items in one of three schemas (`menu`, `pricing`, `listing`).
-3. **Guard.** A non-2xx `X-Tabstack-Origin-Status`, a final URL on another host, or an empty list never replaces the last good snapshot.
+3. **Guard.** A non-2xx `X-Tabstack-Origin-Status`, a final URL on another host, or an empty list never replaces the last good snapshot. After three runs in a row without a good read, the run prints an `ALERT` for that page; the count is in `state/misses.json`. A `401` or `402` stops the run.
 4. **Diff.** A keyed list diff compares the new items with the last good snapshot, skipping fields listed in `ignoreFields`, and checks the schema shape for drift.
 
 Code: [src/run.ts](src/run.ts) (run loop and guards), [src/targets.ts](src/targets.ts) (pages, key fields, ignored fields), [src/schemas.ts](src/schemas.ts) (the three schemas), [src/diff.ts](src/diff.ts) (keyed diff), [src/shape.ts](src/shape.ts) (schema drift check), [src/tabstack.ts](src/tabstack.ts) (the two calls).
@@ -139,7 +139,9 @@ Code: [src/run.ts](src/run.ts) (run loop and guards), [src/targets.ts](src/targe
 | Message | Cause | Fix |
 |---|---|---|
 | `Set TABSTACK_API_KEY first.` | The key is not set in this shell | `export TABSTACK_API_KEY=your-key`, then run again |
-| `api-error ... 401 Unauthorized - Invalid token` on every target | The key is wrong or revoked | Copy the key again from the console |
+| `ALERT run stopped at <id>, the rest was not checked: 401 Unauthorized - Invalid token` | The key is wrong or revoked | Copy the key again from the console |
+| `ALERT run stopped at <id>, the rest was not checked: 402 ...` | The account is out of credits. The run stops, keeps every snapshot and exits 1 | Add credits in the console, then run again |
+| `ALERT <id>: no good read in 3 runs; its snapshot is getting old` | The page was blocked, empty or unreadable three runs in a row | Open the page, then see [When a site blocks a read](https://docs.tabstack.ai/production/blocked-pages) |
 | `offsite ... served from <host>; snapshot kept, no diff` | The site answered with a page on another host, such as a bot check | The guard is working; that page never produces a diff. The Federal Register target does this on every run |
 | `first good snapshot; baseline stored` on every run | `state/` was deleted or the run happens in a new folder | Keep `state/` between runs |
 | An item shows as both removed and added | The diff key came back in a different form on two reads, such as a relative and an absolute URL | Confirm against the page; normalize the key before diffing, for example by resolving relative URLs against the page URL. `ignoreFields` does not apply to the key |

@@ -11,6 +11,7 @@ import { shapeOf, compareShapes, type ShapeCompare } from './shape.js';
 import { diffLists, type ListDiff } from './diff.js';
 
 const CONCURRENCY = 4;
+const ALERT_AFTER = 3; // runs in a row without a good read of a page
 const runId = new Date().toISOString().replace(/[:.]/g, '-').replace(/-\d{3}Z$/, 'Z');
 const args = process.argv.slice(2);
 const GATE = !args.includes('--no-gate');
@@ -102,12 +103,21 @@ async function monitor(t: Target): Promise<TargetResult> {
   return res;
 }
 
-// Small worker pool (4 at a time).
+// Small worker pool (4 at a time). Out of credits (402) or a refused key (401) fails every later
+// page too, so the pool stops taking pages and the stored snapshots stay as they are.
 const results: TargetResult[] = [];
 const queue = [...targets];
+let stopped = '';
 await Promise.all(
   Array.from({ length: Math.min(CONCURRENCY, queue.length) }, async () => {
-    for (let t = queue.shift(); t; t = queue.shift()) results.push(await monitor(t));
+    for (let t = queue.shift(); t; t = queue.shift()) {
+      const result = await monitor(t);
+      results.push(result);
+      if (result.error?.status === 401 || result.error?.status === 402) {
+        stopped ||= `ALERT run stopped at ${t.id}, the rest was not checked: ${result.error.message}`;
+        queue.length = 0;
+      }
+    }
   }),
 );
 results.sort((a, b) => targets.findIndex((t) => t.id === a.id) - targets.findIndex((t) => t.id === b.id));
@@ -125,6 +135,15 @@ const feed = results
     changed: r.diff!.changed,
   }));
 
+// Count runs in a row without a good read, so a feed that went stale does not look like a quiet one.
+const missesFile = 'state/misses.json';
+const misses: Record<string, number> = existsSync(missesFile) ? JSON.parse(readFileSync(missesFile, 'utf8')) : {};
+for (const r of results) {
+  if (r.error?.status === 401 || r.error?.status === 402) continue; // the account, not the page
+  misses[r.id] = r.status === 'good' || r.status === 'unchanged-md' ? 0 : (misses[r.id] ?? 0) + 1;
+}
+writeFileSync(missesFile, JSON.stringify(misses, null, 2));
+
 writeFileSync(`runs/${runId}.json`, JSON.stringify({ runId, targets: results }, null, 2));
 writeFileSync(`runs/${runId}.diff.json`, JSON.stringify({ runId, changes: feed }, null, 2));
 
@@ -138,6 +157,10 @@ for (const r of results) {
   console.log(pad(r.id, 27) + pad(r.status, 13) + pad(items, 8) + pad(r.ms, 7) + pad(r.provenance.originStatus, 7) + pad(r.provenance.cache, 8) + pad(shape, 12) + pad(r.mdSame === undefined ? '-' : r.mdSame ? 'same' : 'new', 6) + d);
 }
 console.log(`\nwrote runs/${runId}.json and runs/${runId}.diff.json (${feed.length} pages changed)`);
-// Exit 1 only when no page was read at all (every target failed or was blocked).
+for (const r of results) {
+  if (misses[r.id] >= ALERT_AFTER) console.error(`ALERT ${r.id}: no good read in ${misses[r.id]} runs; its snapshot is getting old`);
+}
+if (stopped) console.error(stopped);
+// Exit 1 when the run was stopped, or when no page was read at all (every target failed or was blocked).
 const readOk = results.some((r) => r.status === 'good' || r.status === 'unchanged-md');
-process.exit(readOk ? 0 : 1);
+process.exit(readOk && !stopped ? 0 : 1);

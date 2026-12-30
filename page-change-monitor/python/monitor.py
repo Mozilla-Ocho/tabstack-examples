@@ -53,6 +53,7 @@ TARGETS = [
 ]
 
 STATE_DIR = "monitor-state"
+ALERT_AFTER = 3  # runs in a row without a good read of a page
 credits = 0
 
 
@@ -111,11 +112,11 @@ def check(target):
 
     # 3. Guards: a blocked, offsite or empty read never replaces the last good snapshot.
     if origin and not origin.startswith("2"):
-        return {"status": f"origin {origin}, snapshot kept"}
+        return {"status": f"origin {origin}, snapshot kept", "skipped": True}
     if host(final_url) != host(target["url"]):
-        return {"status": f"served from {final_url}, snapshot kept"}
+        return {"status": f"served from {final_url}, snapshot kept", "skipped": True}
     if not items:
-        return {"status": "empty list, snapshot kept"}
+        return {"status": "empty list, snapshot kept", "skipped": True}
 
     # 4. Store the new snapshot and diff it against the last good one.
     snapshot = {
@@ -131,25 +132,44 @@ def check(target):
     return {"status": f"{len(prev['items'])} -> {len(items)} items", "url": target["url"], **changes}
 
 
+def count_miss(misses, target_id, missed):
+    """Count runs in a row without a good read, and say so once the snapshot is getting old."""
+    misses[target_id] = misses.get(target_id, 0) + 1 if missed else 0
+    if misses[target_id] >= ALERT_AFTER:
+        print(f"ALERT {target_id}: no good read in {misses[target_id]} runs; its snapshot is getting old", file=sys.stderr)
+
+
 def main():
     os.makedirs(STATE_DIR, exist_ok=True)
     feed = []
+    misses = load("misses") or {}
+    stopped = None
     for target in TARGETS:
         try:
             result = check(target)
         except APIError as error:
-            # One failing page should not stop the run.
+            # Out of credits (402) or a refused key (401) fails every later page too: stop, and keep their snapshots.
+            if getattr(error, "status_code", None) in (401, 402):
+                stopped = f"ALERT run stopped at {target['id']}, the rest was not checked: {error}"
+                break
+            # Any other failing page should not stop the run.
             print(f"{target['id']:<16} {error}", file=sys.stderr)
+            count_miss(misses, target["id"], missed=True)
             continue
+        count_miss(misses, target["id"], missed="skipped" in result)
         counts = ""
         if "added" in result:
             counts = f"  +{len(result['added'])} -{len(result['removed'])} ~{len(result['changed'])}"
             if result["added"] or result["removed"] or result["changed"]:
                 feed.append({"id": target["id"], **result})
         print(f"{target['id']:<16} {result['status']}{counts}")
+    with open(f"{STATE_DIR}/misses.json", "w") as f:
+        json.dump(misses, f, indent=2)
     with open("changes.json", "w") as f:
         json.dump(feed, f, indent=2)
     print(f"\n{len(feed)} pages changed; wrote changes.json ({credits} credits)")
+    if stopped:
+        sys.exit(stopped)
 
 
 if __name__ == "__main__":
