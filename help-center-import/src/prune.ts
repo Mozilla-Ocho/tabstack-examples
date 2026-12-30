@@ -1,4 +1,5 @@
 // Delete the chunks of articles the site removed. Usage: npm run prune-removed [-- url ...]
+import { existsSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import Tabstack, { APIError } from "@tabstack/sdk";
@@ -29,6 +30,10 @@ async function isGone(url: string): Promise<boolean> {
 }
 
 async function main() {
+  if (!existsSync(CHUNKS)) {
+    console.error("No out/chunks.jsonl yet. Run npm start first.");
+    process.exit(1);
+  }
   const lines = (await readFile(CHUNKS, "utf8")).split("\n").filter(Boolean);
   const stored = lines.map((line) => JSON.parse(line) as { source_url: string });
   // Pass the URLs discovery no longer finds, or nothing to check every stored page.

@@ -28,6 +28,8 @@ def is_gone(url: str) -> bool:
 
 def main() -> None:
     path = Path("chunks.jsonl")
+    if not path.exists():
+        sys.exit("No chunks.jsonl here. Run the import first.")
     stored = [json.loads(line) for line in path.read_text(encoding="utf-8").split("\n") if line]
     # Pass the URLs discovery no longer finds, or nothing to check every stored page.
     urls = sys.argv[1:] or list(dict.fromkeys(chunk["source_url"] for chunk in stored))

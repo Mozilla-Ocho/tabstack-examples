@@ -122,7 +122,7 @@ async function runTool(call: ToolCall, turn: Turn): Promise<string> {
         tool: name,
         args,
         ms: performance.now() - t0,
-        ok: true,
+        ok: p.content.trim() !== "", // a 200 with no text is not a read
         detail: `cache=${p.cache} chars=${p.content.length} trace=${p.traceId}`,
       });
       if (!p.content.trim()) {

@@ -142,7 +142,7 @@ def count_miss(misses, target_id, missed):
 def main():
     os.makedirs(STATE_DIR, exist_ok=True)
     feed = []
-    misses = load("misses") or {}
+    misses = load("_misses") or {}
     stopped = None
     for target in TARGETS:
         try:
@@ -163,7 +163,7 @@ def main():
             if result["added"] or result["removed"] or result["changed"]:
                 feed.append({"id": target["id"], **result})
         print(f"{target['id']:<16} {result['status']}{counts}")
-    with open(f"{STATE_DIR}/misses.json", "w") as f:
+    with open(f"{STATE_DIR}/_misses.json", "w") as f:
         json.dump(misses, f, indent=2)
     with open("changes.json", "w") as f:
         json.dump(feed, f, indent=2)
