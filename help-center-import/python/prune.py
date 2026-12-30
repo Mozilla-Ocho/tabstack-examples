@@ -32,7 +32,12 @@ def main() -> None:
         sys.exit("No chunks.jsonl here. Run the import first.")
     stored = [json.loads(line) for line in path.read_text(encoding="utf-8").split("\n") if line]
     # Pass the URLs discovery no longer finds, or nothing to check every stored page.
-    urls = sys.argv[1:] or list(dict.fromkeys(chunk["source_url"] for chunk in stored))
+    stored_urls = list(dict.fromkeys(chunk["source_url"] for chunk in stored))
+    args = sys.argv[1:]
+    for url in args:
+        if url not in stored_urls:
+            print(f"not in chunks.jsonl, skipped: {url}", file=sys.stderr)
+    urls = [url for url in args if url in stored_urls] if args else stored_urls
 
     gone = [url for url in urls if is_gone(url)]
 

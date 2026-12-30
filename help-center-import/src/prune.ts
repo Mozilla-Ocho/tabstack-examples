@@ -37,8 +37,10 @@ async function main() {
   const lines = (await readFile(CHUNKS, "utf8")).split("\n").filter(Boolean);
   const stored = lines.map((line) => JSON.parse(line) as { source_url: string });
   // Pass the URLs discovery no longer finds, or nothing to check every stored page.
+  const storedUrls = new Set(stored.map((chunk) => chunk.source_url));
   const args = process.argv.slice(2);
-  const urls = args.length ? args : [...new Set(stored.map((chunk) => chunk.source_url))];
+  for (const url of args) if (!storedUrls.has(url)) console.error(`not in chunks.jsonl, skipped: ${url}`);
+  const urls = args.length ? args.filter((url) => storedUrls.has(url)) : [...storedUrls];
 
   const gone = new Set<string>();
   for (const url of urls) {

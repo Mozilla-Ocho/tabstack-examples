@@ -122,7 +122,7 @@ For the 8 defaults: the first run cost 480 credits (8 × 60); the second run cos
 
 1. **Gate.** `client.extract.markdown({ url, effort, nocache: true }).withResponse()` returns the page as markdown. The script hashes it; if the hash matches the last snapshot, it skips the structured read.
 2. **Read.** `client.extract.json({ url, json_schema, effort, nocache: true }).withResponse()` returns the page as a list of items in one of three schemas (`menu`, `pricing`, `listing`).
-3. **Guard.** A non-2xx `X-Tabstack-Origin-Status`, a final URL on another host, or an empty list never replaces the last good snapshot. After three runs in a row without a good read, the run prints an `ALERT` for that page; the count is in `state/misses.json`. A `401` or `402` stops the run.
+3. **Guard.** A non-2xx `X-Tabstack-Origin-Status`, a final URL on another host, or an empty list never replaces the last good snapshot. After three runs in a row without a good read, the run prints an `ALERT` for that page; the count is in `state/misses.json` (`monitor-state/_misses.json` for `python/monitor.py`). A `401` or `402` stops the run.
 4. **Diff.** A keyed list diff compares the new items with the last good snapshot, skipping fields listed in `ignoreFields`, and checks the schema shape for drift.
 
 Code: [src/run.ts](src/run.ts) (run loop and guards), [src/targets.ts](src/targets.ts) (pages, key fields, ignored fields), [src/schemas.ts](src/schemas.ts) (the three schemas), [src/diff.ts](src/diff.ts) (keyed diff), [src/shape.ts](src/shape.ts) (schema drift check), [src/tabstack.ts](src/tabstack.ts) (the two calls).
