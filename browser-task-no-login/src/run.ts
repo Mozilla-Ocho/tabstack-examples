@@ -126,7 +126,7 @@ async function runOne(def: TaskDef, attempt: number) {
         case 'error':
           // Read either shape: the SDK type nests the error, a live payload can carry it at the top level.
           streamError = (ev.data as any).error ?? ev.data;
-          console.log(`  [${(t / 1000).toFixed(1)}s] stream error ${streamError?.code ?? '?'}: ${streamError?.message ?? JSON.stringify(ev.data)}`);
+          console.log(`  [${(t / 1000).toFixed(1)}s] stream error ${streamError?.code ? `${streamError.code}: ` : ''}${streamError?.message ?? JSON.stringify(ev.data)}`);
           break;
       }
     }
