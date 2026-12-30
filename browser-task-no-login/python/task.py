@@ -62,7 +62,7 @@ def main():
         elif event.event == "error":
             error = getattr(data, "error", None) or data
             code = getattr(error, "code", None)
-            sys.exit(f"task runner failed: {f'{code}: ' if code else ''}{error.message}")
+            sys.exit(f"task runner failed: {f'{code}: ' if code else ''}{getattr(error, 'message', None) or data}")
         elif event.event == "complete":
             # complete is the last event. task:completed arrives first even when the task failed,
             # so read the outcome here.
@@ -71,7 +71,8 @@ def main():
             if data.success:
                 print(data.final_answer)
                 return
-            sys.exit(f"Stopped: {data.error.code if data.error else ''} {data.final_answer or ''}")
+            code = data.error.code if data.error else None
+            sys.exit(" ".join(part for part in ("Stopped:", code, data.final_answer) if part))
     sys.exit("automate stream ended before the complete event")
 
 
