@@ -85,6 +85,16 @@ python python/import_help_center.py
 
 A live run made 17 markdown calls: 170 credits.
 
+## Delete the chunks of removed articles
+
+```bash
+npm run prune-removed            # check every stored page in out/chunks.jsonl
+npm run prune-removed -- <url>   # only the URLs discovery no longer finds
+python python/prune.py           # the same for chunks.jsonl from the Python import
+```
+
+It reads each page once at `effort: "max"` (10 credits) and deletes its chunks only when the site answers `404` or `410`, or the call returns `url not found`. A page that is blocked or fails to load keeps its chunks. The code is explained on [Keep it current](https://docs.tabstack.ai/use-cases/help-center-import#keep-it-current).
+
 ## Cost per run
 
 | Call | Count | Credits |
