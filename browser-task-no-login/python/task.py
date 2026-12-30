@@ -60,7 +60,7 @@ def main():
             print(f"[{elapsed()}] {event.event}: {', '.join(f.label for f in data.fields)}")
             answer(data.request_id, data.fields)
         elif event.event == "error":
-            sys.exit(f"task runner failed: {data.error.code}: {data.error.message}")
+            sys.exit(f"task runner failed: {(getattr(data, 'error', None) or data).message}")
         elif event.event == "complete":
             # complete is the last event. task:completed arrives first even when the task failed,
             # so read the outcome here.
