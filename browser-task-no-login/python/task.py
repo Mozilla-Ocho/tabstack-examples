@@ -61,7 +61,8 @@ def main():
             answer(data.request_id, data.fields)
         elif event.event == "error":
             error = getattr(data, "error", None) or data
-            sys.exit(f"task runner failed: {getattr(error, 'code', None) or ''} {getattr(error, 'message', data)}")
+            code = getattr(error, "code", None)
+            sys.exit(f"task runner failed: {f'{code}: ' if code else ''}{error.message}")
         elif event.event == "complete":
             # complete is the last event. task:completed arrives first even when the task failed,
             # so read the outcome here.
